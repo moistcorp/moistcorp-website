@@ -4,11 +4,11 @@ import { ArrowLink, ImagePanel, ProjectCTA, SectionHeader, SystemLabel } from "@
 import { caseStudies } from "@/lib/case-studies";
 
 export const metadata: Metadata = {
-  title: "Moist Corp | Apparel Production Infrastructure India",
-  description: "Apparel production infrastructure for brands: product development, materials, sampling, manufacturing, quality control and logistics through one coordinated system.",
+  title: "Moist Corp | We Make Products for Clothing Brands",
+  description: "Moist Corp develops and manufactures clothing products for clothing brands, from product development and sampling through production, quality control and delivery.",
   alternates: { canonical: "/" },
-  openGraph: { title: "Moist Corp | Apparel Production Infrastructure", description: "One controlled production system for apparel brands.", url: "/", siteName: "Moist Corp", images: ["/factory-6.jpeg"], locale: "en_IN", type: "website" },
-  twitter: { card: "summary_large_image", title: "Moist Corp | Apparel Production Infrastructure", description: "One controlled production system for apparel brands.", images: ["/factory-6.jpeg"] },
+  openGraph: { title: "Moist Corp | We Make Products for Clothing Brands", description: "Product development and clothing manufacturing for clothing brands, from first sample through production and delivery.", url: "/", siteName: "Moist Corp", images: ["/factory-6.jpeg"], locale: "en_IN", type: "website" },
+  twitter: { card: "summary_large_image", title: "Moist Corp | We Make Products for Clothing Brands", description: "Product development and clothing manufacturing for clothing brands, from first sample through production and delivery.", images: ["/factory-6.jpeg"] },
 };
 
 const stages = [
@@ -21,8 +21,8 @@ const stages = [
 export default function Home() {
   return <main id="main-content">
     <section className="home-hero grid-light"><div className="container hero-layout"><div className="hero-copy">
-      <h1>DEVELOP.<br />MAKE.<br />REPLENISH.</h1>
-      <p>We develop, manufacture and replenish apparel for brands - from first sample to ongoing production.</p>
+      <h1>WE MAKE<br />PRODUCTS FOR<br />CLOTHING BRANDS.</h1>
+      <p>From product development and sampling to manufacturing and delivery, we make clothing products for brands from start to finish.</p>
       <div className="button-row"><ArrowLink href="/contact">INITIATE PROJECT</ArrowLink><ArrowLink href="/capabilities" secondary>EXPLORE CAPABILITIES</ArrowLink></div>
       <div className="hero-status"><span>MC-Q5 / MC-K320</span><span>STATUS / OPERATIONAL</span></div>
     </div><ImagePanel src="/factory-6.jpeg" alt="Garment production at a Moist Corp manufacturing facility" code="MC / PRODUCTION FLOOR" caption="APPAREL MANUFACTURING / OPERATIONS" priority className="hero-panel" /></div></section>
