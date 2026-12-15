@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { SelectedProjects } from "@/components/CaseStudy";
-import { ArrowLink, ImagePanel, ProjectCTA, SectionHeader, SystemLabel } from "@/components/System";
+import Image from "next/image";
+import Link from "next/link";
+import { collections } from "@/lib/collections";
+import CampaignHero from "@/components/CampaignHero";
+import { ProjectCTA } from "@/components/System";
 import { caseStudies } from "@/lib/case-studies";
 
 export const metadata: Metadata = {
@@ -11,36 +14,61 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Moist Corp | We Make Products for Clothing Brands", description: "Product development and clothing manufacturing for clothing brands, from first sample through production and delivery.", images: ["/factory-6.jpeg"] },
 };
 
-const stages = [
-  ["01", "DEVELOP", "Sampling, technical development and production preparation."],
-  ["02", "SOURCE", "Fabric, trims and material coordination."],
-  ["03", "MAKE", "Cutting, sewing, finishing and quality control."],
-  ["04", "REPLENISH", "Repeat production designed to keep successful products in supply."],
+const steps = [
+  ["Design", "Set the silhouette, fabric and artwork with our team."],
+  ["Develop", "Review a sample and refine the fit, trims and finish."],
+  ["Produce", "We cut, sew and inspect the run against your approved sample."],
+  ["Deliver", "Finished garments are packed and prepared for dispatch."],
 ];
 
 export default function Home() {
-  return <main id="main-content">
-    <section className="home-hero grid-light"><div className="container hero-layout"><div className="hero-copy">
-      <h1>WE MAKE<br />PRODUCTS FOR<br />CLOTHING BRANDS.</h1>
-      <p>From product development and sampling to manufacturing and delivery, we make clothing products for brands from start to finish.</p>
-      <div className="button-row"><ArrowLink href="/contact">INITIATE PROJECT</ArrowLink><ArrowLink href="/capabilities" secondary>EXPLORE CAPABILITIES</ArrowLink></div>
-      <div className="hero-status"><span>MC-Q5 / MC-K320</span><span>STATUS / OPERATIONAL</span></div>
-    </div><ImagePanel src="/factory-6.jpeg" alt="Garment production at a Moist Corp manufacturing facility" code="MC / PRODUCTION FLOOR" caption="APPAREL MANUFACTURING / OPERATIONS" priority className="hero-panel" /></div></section>
-
-    <section className="metrics"><div className="container"><SystemLabel>MC / OPERATING PARAMETERS</SystemLabel><div className="metric-grid">
-      {[['46,000+', 'SQ FT', 'PRODUCTION INFRASTRUCTURE'], ['98.0%', '', 'ON-TIME DELIVERY'], ['<35', 'DAYS', 'PRODUCTION CYCLE'], ['72', 'HOURS', 'SAMPLE DEVELOPMENT']].map(([value, unit, label], i) => <div className="metric" key={label}><span>0{i + 1}</span><strong>{value} <small>{unit}</small></strong><p>{label}</p></div>)}
-    </div></div></section>
-
-    <section className="section production-system"><div className="container"><SectionHeader index="01" label="OPERATING SYSTEM" title={<>FROM DEVELOPMENT<br />TO CONTINUOUS SUPPLY.</>} copy="We take products from development and sourcing through manufacturing, delivery and repeat production." />
-      <ol className="process-flow">{stages.map(([number, title, copy]) => <li key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></li>)}</ol>
-    </div></section>
-
-    <section className="section selected-projects"><div className="container"><SectionHeader index="02" label="CASE STUDIES" title={<>SELECTED<br />PROJECTS.</>} copy="Project records showing merchandise development and focused production in execution." />
-      <SelectedProjects studies={caseStudies} />
-    </div></section>
-
-    <section className="supply-chain grid-dark"><div className="container supply-chain-inner"><div><SystemLabel light>MOIST CORP / OPERATIONS</SystemLabel><h2>CONTROL<br />THE SUPPLY<br />CHAIN.</h2></div><div><p>Moist Corp coordinates development, sourcing, manufacturing, quality and logistics—reducing the vendor handoffs, unclear timelines and production blind spots that create risk.</p><ArrowLink href="/about">VIEW OPERATING MODEL</ArrowLink></div></div></section>
-
+  const [alienkind] = caseStudies;
+  return <main id="main-content" className="studio-home">
+    <CampaignHero image={alienkind.images[0]} />
+    <section className="client-strip" aria-label="Trusted by our clients"><span>Trusted by 20+ brands</span>
+      <div className="trust-marquee" tabIndex={0} aria-label="Client logos. Focus or hover to pause."><div className="trust-track">
+        {[0, 1].map(copy => <div className="trust-logos" key={copy} aria-hidden={copy === 1}>
+          {[["alienkind", "Alienkind"], ["octoloom", "Octoloom"], ["grantiro", "Grantiro"], ["farborn", "Farborn"], ["vineyard", "Vineyard Vines"], ["kappa", "Kappa"], ["bluorng", "Bluorng"], ["superdry", "Superdry"], ["true-religion", "True Religion"]].map(([slug, name]) => <div key={slug}><Image src={`/${slug}-trust.png`} alt={copy === 0 ? name : ""} width={200} height={100} className={`trust-logo trust-logo-${slug}`} /></div>)}
+        </div>)}
+      </div></div>
+    </section>
+    <section className="studio-section">
+      <div className="studio-heading"><h2>Our departments</h2><Link href="/products">All collections ↗</Link></div>
+      <p className="studio-intro">Find your starting style. Explore fabrics, fits and finishes across our apparel and accessories range.</p>
+      <div className="department-rail">
+        {collections.map(collection => <Link key={collection.slug} href={`/collections/${collection.slug}`}>
+          <Image src={collection.image} alt="" fill sizes="(max-width: 700px) 100vw, 31vw" />
+          <h3>{collection.name} ↗</h3>
+        </Link>)}
+      </div>
+    </section>
+    <section className="studio-section">
+      <h2>How to work with us</h2>
+      <div className="story-pair">
+        {[
+          ["Collections", "/products", "/products/sweatshirt-4.png", "Choose a style, add your artwork and approve a sample for production."],
+          ["Custom", "/capabilities", "/factory-4.jpg", "Bring us sketches or a tech pack. We develop the pattern, source materials and refine the fit with you."],
+        ].map(([name, href, image, copy]) => <Link href={href} key={name}><div className="story-photo"><Image src={image} alt="" fill sizes="(max-width: 700px) 100vw, 50vw" /></div><h3>{name}</h3><p>{copy}</p><u>Explore {name}</u></Link>)}
+      </div>
+    </section>
+    <section className="studio-section"><h2>Our process</h2><ol className="studio-steps">{steps.map(([title, copy], index) => <li key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></li>)}</ol></section>
+    <section className="factory-feature">
+      <Image src="/factory-6.jpeg" alt="Moist Corp garment production floor" fill sizes="(max-width: 700px) 100vw, 50vw" />
+      <div><h2>Inside our factories</h2><p>Explore the cutting tables, sewing lines and finishing floors across our two Greater Noida facilities.</p><Link href="/infrastructure">Visit our facilities ↗</Link></div>
+    </section>
+    <section className="studio-section">
+      <div className="studio-heading"><h2>Selected work</h2><Link href="/case-studies">All case studies ↗</Link></div>
+      <div className="story-pair">{caseStudies.map(study => <Link href={`/case-studies/${study.slug}`} key={study.slug}><div className="story-photo"><Image src={study.images[0].src} alt={study.images[0].alt} fill sizes="(max-width: 700px) 100vw, 50vw" /></div><h3>{study.client}</h3><p>{study.cardTitle}</p></Link>)}</div>
+    </section>
+    <section className="studio-section studio-faq"><div><h2>Questions</h2><Link href="/contact">Talk to our team ↗</Link></div>
+      <div className="intake-questions">
+        {[
+          ["What should I include in my brief?", "Share the product, target quantity and delivery date. Fabric references, sketches, artwork and tech packs help us understand the details."],
+          ["Can I customise a collection style?", "Yes. Open a product in the collections to see its fabric, fit and finishing options. Include the style you have in mind when you contact us."],
+          ["How do I get pricing and timings?", "Send your brief through project intake. Our team reviews materials, construction and volume to scope the sample and production run."],
+        ].map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+      </div>
+    </section>
     <ProjectCTA />
   </main>;
 }

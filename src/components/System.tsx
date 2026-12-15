@@ -23,9 +23,16 @@ export function ImagePanel({ src, alt, code, caption, priority = false, classNam
 }
 
 export function ProjectCTA() {
-  return <section className="project-cta grid-dark"><div className="container project-cta-inner"><div>
-    <SystemLabel light>PROJECT INTAKE / PUBLIC ACCESS</SystemLabel><h2>INITIATE<br />A PROJECT.</h2></div>
-    <div className="project-cta-copy"><SystemLabel light>DEVELOPMENT → DELIVERY</SystemLabel>
-      <p>Submit your production requirements for evaluation by the Moist Corp team.</p><ArrowLink href="/contact">INITIATE PROJECT</ArrowLink>
-    </div></div></section>;
+  return <section className="studio-cta">
+    <h2>Start your next collection.</h2>
+    <p>Tell us what you’re making. We’ll talk through fabrics, sampling and production with you.</p>
+    <ArrowLink href="/contact">Request an appointment</ArrowLink>
+  </section>;
+}
+
+export function StudioHero({ title, copy, image, alt }: { title: string; copy: string; image: string; alt: string }) {
+  return <section className="studio-masthead">
+    <Image src={image} alt={alt} fill preload sizes="100vw" />
+    <div><h1>{title}</h1><p>{copy}</p></div>
+  </section>;
 }

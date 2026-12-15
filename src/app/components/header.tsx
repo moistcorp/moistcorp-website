@@ -1,17 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+
+import { useEffect, useRef, useState } from "react";
+import { collections } from "@/lib/collections";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links = [["Corporation", "/about"], ["Capabilities", "/capabilities"], ["Products", "/products"], ["Shop", "/shop"], ["Infrastructure", "/infrastructure"], ["Case Studies", "/case-studies"]];
+const links = [["Collections", "/products"], ["Work", "/case-studies"], ["About", "/about"]];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [collectionsOpen, setCollectionsOpen] = useState(false);
+  const collectionRef = useRef<HTMLDivElement>(null);
+  const collectionToggleRef = useRef<HTMLButtonElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`) || (href === "/products" && pathname.startsWith("/collections/"));
   useEffect(() => {
     document.body.classList.toggle("nav-open", open);
     return () => document.body.classList.remove("nav-open");
@@ -42,16 +47,56 @@ export default function Header() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!collectionsOpen) return;
+    const dismiss = (event: PointerEvent) => {
+      if (!collectionRef.current?.contains(event.target as Node)) setCollectionsOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setCollectionsOpen(false);
+        collectionToggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [collectionsOpen]);
+
   return <header className="site-header"><div className="header-shell">
-    <Link className="brand" href="/" aria-label="Moist Corp home"><Image src="/brand-logo.png" alt="" width={42} height={42} preload />
-      <span><strong>MOIST CORP</strong><small>APPAREL SYSTEMS</small></span></Link>
-    <nav className="desktop-nav" aria-label="Primary navigation">{links.map(([label, href]) => <Link key={href} href={href} aria-current={isCurrent(href) ? "page" : undefined}>{label}</Link>)}</nav>
+    <Link className="brand" href="/" aria-label="Moist Corp home"><Image src="/Moist-Corp-Swiss.svg" alt="Moist Corp" width={1776} height={340} preload /></Link>
+    <nav className="desktop-nav" aria-label="Primary navigation">
+      {links.map(([label, href]) => <div className="nav-item" key={href}
+        ref={href === "/products" ? collectionRef : undefined}
+        onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setCollectionsOpen(false); }}>
+        {href === "/products" ? <>
+          <button ref={collectionToggleRef} className="collection-trigger" aria-expanded={collectionsOpen} aria-controls="collection-menu" data-current={isCurrent(href)} onClick={() => setCollectionsOpen(!collectionsOpen)}>
+            {label}<span className="collection-chevron" aria-hidden="true" />
+          </button>
+          <div id="collection-menu" className="collection-panel" hidden={!collectionsOpen}>
+            <div className="collection-panel-inner">
+              <div className="collection-panel-links">
+                {collections.map(collection => <Link key={collection.slug} className="collection-preview" href={`/collections/${collection.slug}`} aria-current={pathname === `/collections/${collection.slug}` ? "page" : undefined} onClick={() => setCollectionsOpen(false)}>
+                  <div className="collection-preview-image"><Image src={collection.image} alt="" fill sizes="140px" /></div>
+                  <div className="collection-preview-copy"><strong>{collection.name}<span aria-hidden="true">↗</span></strong><p>{collection.description}</p></div>
+                </Link>)}
+              </div>
+              <Link className="collection-view-all" href="/products" onClick={() => setCollectionsOpen(false)}>View all collections <span aria-hidden="true">↗</span></Link>
+            </div>
+          </div>
+        </> : <Link href={href} aria-current={isCurrent(href) ? "page" : undefined}>{label}</Link>}
+      </div>)}
+    </nav>
     <div className="header-actions">
-      <Link href="/contact" className="nav-cta">INITIATE PROJECT <span>↗</span></Link>
+      <Link href="/contact" className="nav-cta">Request an appointment <span>↗</span></Link>
       <button ref={toggleRef} className="menu-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close menu" : "Open menu"}><span /><span /></button>
     </div></div>
     <nav id="mobile-navigation" className="mobile-nav" data-open={open} inert={!open} aria-label="Mobile navigation">
-      {links.map(([label, href], index) => <Link key={href} href={href} aria-current={isCurrent(href) ? "page" : undefined} onClick={() => setOpen(false)}><span>0{index + 1}</span>{label}</Link>)}
-      <Link href="/contact" onClick={() => setOpen(false)}><span>0{links.length + 1}</span>Initiate project</Link>
+      {links.map(([label, href]) => <Link key={href} href={href} aria-current={isCurrent(href) ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
+      {collections.map(collection => <Link className="mobile-collection" key={collection.slug} href={`/collections/${collection.slug}`} aria-current={pathname === `/collections/${collection.slug}` ? "page" : undefined} onClick={() => setOpen(false)}>{collection.name}</Link>)}
+      <Link href="/contact" onClick={() => setOpen(false)}>Request an appointment</Link>
     </nav></header>;
 }

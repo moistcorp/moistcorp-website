@@ -1,14 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 
-const links = [["Corporation", "/about"], ["Capabilities", "/capabilities"], ["Products", "/products"], ["Shop", "/shop"], ["Infrastructure", "/infrastructure"], ["Case studies", "/case-studies"], ["Intelligence", "/blog"], ["Project intake", "/contact"]];
+const groups = [
+  { title: "Company", links: [["About us", "/about"], ["Our facilities", "/infrastructure"], ["Work", "/case-studies"], ["Journal", "/blog"]] },
+  { title: "Explore", links: [["Custom", "/capabilities"], ["Collections", "/products"], ["Shop", "/shop"]] },
+  { title: "Contact", links: [["Request an appointment", "/contact"], ["info@moistcorp.com", "mailto:info@moistcorp.com"], ["Instagram", "https://instagram.com/moist.corp"], ["LinkedIn", "https://linkedin.com/company/moist-corp"]] },
+];
 
 export default function Footer() {
-  return <footer className="site-footer"><div className="container">
-    <div className="footer-main"><div className="footer-brand"><span>MOIST CORP</span><small>APPAREL SYSTEMS</small></div>
-      <nav aria-label="Footer navigation">{links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav>
-      <div className="footer-contact"><a href="mailto:info@moistcorp.com">info@moistcorp.com</a><p>FACILITY Q5 / MC-Q5<br />FACILITY K320 / MC-K320<br />OPERATIONS NETWORK</p>
-        <div><a href="https://instagram.com/moist.corp">Instagram</a><a href="https://linkedin.com/company/moist-corp">LinkedIn</a></div></div></div>
-    <div className="footer-meta"><span>PUBLIC NETWORK / MOIST CORP</span><span>OPERATIONS / APPAREL SYSTEMS</span>
-      <span>© {new Date().getFullYear()} MOIST CORP</span><span><Link href="/privacy-policy">PRIVACY</Link> · <Link href="/terms">TERMS</Link></span></div>
-  </div></footer>;
+  return <footer className="studio-footer"><div className="studio-footer-grid">
+    <div><Link href="/" className="footer-wordmark" aria-label="Moist Corp home"><Image src="/Moist-Corp-Swiss.svg" alt="Moist Corp" width={1776} height={340} /></Link><p>Apparel development and manufacturing.<br />Greater Noida, India.</p></div>
+    {groups.map(group => <nav key={group.title} aria-label={group.title}><h2>{group.title}</h2>{group.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav>)}
+  </div><div className="studio-legal"><span>© {new Date().getFullYear()} Moist Corp</span><Link href="/privacy-policy">Privacy</Link><Link href="/terms">Terms</Link></div></footer>;
 }

@@ -4,7 +4,7 @@ import { FormEvent, useRef, useState } from "react";
 
 type SubmissionState = "idle" | "submitting" | "success" | "error";
 
-export default function ContactForm() {
+export default function ContactForm({ selectedProduct = "" }: { selectedProduct?: string }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [submissionState, setSubmissionState] = useState<SubmissionState>("idle");
 
@@ -39,6 +39,7 @@ export default function ContactForm() {
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} className="contact-form">
+      {selectedProduct && <p className="selected-style">Enquiry for {selectedProduct}</p>}
       <div className="honeypot" aria-hidden="true">
         <label htmlFor="companyWebsiteConfirmation">Leave this field empty</label>
         <input
@@ -109,6 +110,7 @@ export default function ContactForm() {
       <fieldset><legend><span>03</span> PROJECT DETAILS</legend><div className="message-field">
         <label htmlFor="message">Project details</label>
         <textarea
+          defaultValue={selectedProduct ? `I’m interested in ${selectedProduct}. ` : ""}
           id="message"
           name="message"
           rows={6}

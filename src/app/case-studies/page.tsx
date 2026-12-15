@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CaseStudyCard } from "@/components/CaseStudy";
-import { ProjectCTA, SectionHeader, SystemLabel } from "@/components/System";
+import { ProjectCTA } from "@/components/System";
 import { caseStudies } from "@/lib/case-studies";
 
 export const metadata: Metadata = {
@@ -18,12 +18,10 @@ export const metadata: Metadata = {
 export default function CaseStudiesPage() {
   return <main id="main-content">
     <section className="simple-hero case-studies-intro grid-light"><div className="container">
-      <SystemLabel>PROJECT RECORDS / PUBLIC</SystemLabel>
-      <h1>CASE<br />STUDIES.</h1>
-      <p>Selected records of merchandise development and apparel production executed through the Moist Corp operating system.</p>
+      <h1>Selected work</h1>
+      <p>Explore the fabrics, artwork and construction behind our clients’ collections.</p>
     </div></section>
     <section className="section case-studies-index"><div className="container">
-      <SectionHeader index="MC" label="SELECTED PROJECTS" title={<>PROOF OF<br />EXECUTION.</>} copy="Focused project records showing how development guidance and manufacturing coordination move work toward completion." />
       <div className="case-study-grid">{caseStudies.map((study) => <CaseStudyCard key={study.projectId} study={study} />)}</div>
     </div></section>
     <ProjectCTA />
