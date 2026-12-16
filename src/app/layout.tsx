@@ -19,22 +19,21 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://moistcorp.com"),
   title: {
-    default: "Moist Corp | Clothing Manufacturer India",
+    default: "Moist Corp | Clothing Manufacturer",
     template: "%s",
   },
   description:
     "Moist Corp is a clothing manufacturer helping apparel brands with product development, sourcing, manufacturing, quality assurance and logistics.",
   keywords: [
-    "clothing manufacturer India",
-    "apparel manufacturer India",
+    "clothing manufacturer",
+    "apparel manufacturer",
     "custom clothing manufacturing",
     "private label clothing manufacturer",
-    "t-shirt manufacturer India",
-    "hoodie manufacturer India",
-    "Greater Noida clothing manufacturer",
+    "t-shirt manufacturer",
+    "hoodie manufacturer",
   ],
   openGraph: {
-    title: "Moist Corp | Clothing Manufacturer India",
+    title: "Moist Corp | Clothing Manufacturer",
     description:
       "Moist Corp is a clothing manufacturer helping apparel brands with product development, sourcing, manufacturing, quality assurance and logistics.",
     siteName: "Moist Corp",
@@ -43,7 +42,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Moist Corp | Clothing Manufacturer India",
+    title: "Moist Corp | Clothing Manufacturer",
     description:
       "Moist Corp is a clothing manufacturer helping apparel brands with product development, sourcing, manufacturing, quality assurance and logistics.",
   },
@@ -55,14 +54,10 @@ const organizationJsonLd = {
   additionalType: "https://schema.org/Manufacturer",
   name: "Moist Corp",
   url: "https://moistcorp.com",
-  logo: "https://moistcorp.com/brand-logo.png",
+  logo: "https://moistcorp.com/moist-wordmark.png",
   description:
     "Moist Corp is a clothing manufacturer helping apparel brands with product development, sourcing, manufacturing, quality assurance and logistics.",
   email: "info@moistcorp.com",
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "IN",
-  },
   sameAs: [
     "https://instagram.com/moist.corp",
     "https://linkedin.com/company/moist-corp",

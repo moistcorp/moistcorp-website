@@ -42,30 +42,26 @@ export default function Home() {
         </Link>)}
       </div>
     </section>
-    <section className="studio-section">
-      <h2>How to work with us</h2>
-      <div className="story-pair">
-        {[
-          ["Collections", "/products", "/products/sweatshirt-4.png", "Choose a style, add your artwork and approve a sample for production."],
-          ["Custom", "/capabilities", "/factory-4.jpg", "Bring us sketches or a tech pack. We develop the pattern, source materials and refine the fit with you."],
-        ].map(([name, href, image, copy]) => <Link href={href} key={name}><div className="story-photo"><Image src={image} alt="" fill sizes="(max-width: 700px) 100vw, 50vw" /></div><h3>{name}</h3><p>{copy}</p><u>Explore {name}</u></Link>)}
-      </div>
-    </section>
+
     <section className="studio-section"><h2>Our process</h2><ol className="studio-steps">{steps.map(([title, copy], index) => <li key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></li>)}</ol></section>
     <section className="factory-feature">
       <Image src="/factory-6.jpeg" alt="Moist Corp garment production floor" fill sizes="(max-width: 700px) 100vw, 50vw" />
-      <div><h2>Inside our factories</h2><p>Explore the cutting tables, sewing lines and finishing floors across our two Greater Noida facilities.</p><Link href="/infrastructure">Visit our facilities ↗</Link></div>
+      <div><h2>Inside our factories</h2><Link href="/infrastructure">Visit our facilities ↗</Link></div>
     </section>
     <section className="studio-section">
       <div className="studio-heading"><h2>Selected work</h2><Link href="/case-studies">All case studies ↗</Link></div>
       <div className="story-pair">{caseStudies.map(study => <Link href={`/case-studies/${study.slug}`} key={study.slug}><div className="story-photo"><Image src={study.images[0].src} alt={study.images[0].alt} fill sizes="(max-width: 700px) 100vw, 50vw" /></div><h3>{study.client}</h3><p>{study.cardTitle}</p></Link>)}</div>
     </section>
-    <section className="studio-section studio-faq"><div><h2>Questions</h2><Link href="/contact">Talk to our team ↗</Link></div>
+    <section className="studio-section studio-faq"><div><h2>Questions</h2><p className="faq-intro">Answers to help you plan your first production run.</p><Link className="button button-secondary" href="/contact">Request an appointment ↗</Link></div>
       <div className="intake-questions">
         {[
-          ["What should I include in my brief?", "Share the product, target quantity and delivery date. Fabric references, sketches, artwork and tech packs help us understand the details."],
-          ["Can I customise a collection style?", "Yes. Open a product in the collections to see its fabric, fit and finishing options. Include the style you have in mind when you contact us."],
-          ["How do I get pricing and timings?", "Send your brief through project intake. Our team reviews materials, construction and volume to scope the sample and production run."],
+          ["What is your minimum order?", "Our minimum order is 100 units per style."],
+          ["How long does production take?", "Allow 45 days after tech pack approval for collection styles. Custom development and bulk production typically take 45–60 days, depending on the product."],
+          ["How does pricing work?", "Each style is quoted individually. Materials, garment construction, trims and order volume determine the cost. Send your brief to request a quote."],
+          ["Where do you produce?", "Production takes place across our own factories in Delhi NCR and our partner factories in Tirupur."],
+          ["Where do you ship?", "We ship worldwide. Share your destination so we can discuss freight and delivery arrangements."],
+          ["Do you work with new brands?", "Yes. We support emerging labels alongside established brands, from development through production."],
+          ["Are your factories audited?", "Share your audit and certification requirements with our team. We will discuss the documentation and material options available for your project."],
         ].map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
       </div>
     </section>

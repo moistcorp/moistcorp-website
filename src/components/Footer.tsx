@@ -9,7 +9,7 @@ const groups = [
 
 export default function Footer() {
   return <footer className="studio-footer"><div className="studio-footer-grid">
-    <div><Link href="/" className="footer-wordmark" aria-label="Moist Corp home"><Image src="/Moist-Corp-Swiss.svg" alt="Moist Corp" width={1776} height={340} /></Link><p>Apparel development and manufacturing.<br />Greater Noida, India.</p></div>
+    <div><Link href="/" className="footer-wordmark" aria-label="Moist Corp home"><Image src="/moist-wordmark.png" alt="Moist Corp" width={1851} height={323} /></Link><p>Apparel development and manufacturing.</p></div>
     {groups.map(group => <nav key={group.title} aria-label={group.title}><h2>{group.title}</h2>{group.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav>)}
   </div><div className="studio-legal"><span>© {new Date().getFullYear()} Moist Corp</span><Link href="/privacy-policy">Privacy</Link><Link href="/terms">Terms</Link></div></footer>;
 }

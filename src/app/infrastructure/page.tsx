@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { ImagePanel, ProjectCTA, SectionHeader, StudioHero } from "@/components/System";
+import Image from "next/image";
+import { ProjectCTA, SectionHeader } from "@/components/System";
 
 export const metadata: Metadata = { title: "Apparel Production Infrastructure | Moist Corp", description: "Explore Moist Corp's 46,000+ sq ft apparel production infrastructure supporting cutting, stitching, finishing, quality and packing.", alternates: { canonical: "/infrastructure" }, openGraph: { title: "Production Infrastructure | Moist Corp", description: "46,000+ sq ft of coordinated apparel production infrastructure.", url: "/infrastructure", images: ["/factory-4.jpg"], type: "website" } };
 const archive = [
-  ["MC / PRODUCTION", "Production floor", "Garment panels arranged along the production tables.", "/factory-5.jpeg", "Garment panels laid out on long production tables"],
-  ["MC / PRINTING", "Print execution", "Apparel printing equipment within the manufacturing environment.", "/factory-6.jpeg", "Carousel screen-printing equipment at Moist Corp"],
-  ["MC / MATERIAL DETAIL", "Prepared components", "Printed garment panels before assembly.", "/factory-2.jpg", "Printed black garment panels laid flat on a work surface"],
+  { src: "/factory-1.jpg", alt: "Moist Corp manufacturing facility" },
+  { src: "/factory-2.jpg", alt: "Printed garment panels on a work surface" },
+  { src: "/factory-4.jpg", alt: "Printed garments during production" },
+  { src: "/factory-5.jpeg", alt: "Garment panels laid out on long production tables" },
+  { src: "/factory-6.jpeg", alt: "Screen-printing equipment on the factory floor" },
 ];
 const operations = [
   ["Cutting", "Material preparation and cutting organized against approved production specifications."],
@@ -15,8 +18,8 @@ const operations = [
   ["Packing & dispatch", "Packing, documentation and freight handoff coordinated for delivery."],
 ];
 export default function InfrastructurePage(){return <main id="main-content">
-  <StudioHero title="Our facilities" copy="Across 46,000 square feet in Greater Noida, our teams cut, sew, finish and pack garments for delivery." image="/factory-6.jpeg" alt="Screen printing equipment on the production floor" />
+  <h1 className="visually-hidden">Our facilities</h1>
   <section className="section"><div className="container"><SectionHeader index="01" label="MANUFACTURING SEQUENCE" title={<>THE FLOOR,<br />BY FUNCTION.</>} copy="Production moves through defined areas with oversight at each stage." /><dl className="capability-details">{operations.map(([title,copy])=><div key={title}><dt>{title}</dt><dd>{copy}</dd></div>)}</dl></div></section>
-  <section className="section"><div className="container"><SectionHeader index="02" label="MANUFACTURING ARCHIVE" title="INSIDE THE OPERATION." copy="Production environments and apparel details from the Moist Corp archive." /><div className="facility-grid infrastructure-archive-grid">{archive.map(([code,title,copy,image,alt])=><article key={code} className="facility-card"><ImagePanel src={image} alt={alt} code={code} caption={title.toUpperCase()} /><div><span>APPAREL SYSTEMS / OPERATIONS</span><h3>{title}</h3><p>{copy}</p></div></article>)}</div></div></section>
+  <section className="section"><div className="container"><SectionHeader index="02" label="MANUFACTURING ARCHIVE" title="INSIDE THE OPERATION." copy="Production environments and apparel details from the Moist Corp archive." /><div className="facility-photo-grid">{archive.map(image => <div className="facility-photo" key={image.src}><Image src={image.src} alt={image.alt} fill sizes="(max-width: 760px) 100vw, 33vw" /></div>)}</div></div></section>
   <ProjectCTA />
 </main>}

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Moist Corp",
-  description: "Privacy Policy for Moist Corp — Clothing Manufacturer India.",
+  description: "Privacy Policy for Moist Corp — Clothing Manufacturer.",
   alternates: { canonical: "/privacy-policy" },
   robots: { index: false, follow: true },
 };

@@ -67,7 +67,7 @@ export default function Header() {
   }, [collectionsOpen]);
 
   return <header className="site-header"><div className="header-shell">
-    <Link className="brand" href="/" aria-label="Moist Corp home"><Image src="/Moist-Corp-Swiss.svg" alt="Moist Corp" width={1776} height={340} preload /></Link>
+    <Link className="brand" href="/" aria-label="Moist Corp home"><Image src="/moist-wordmark.png" alt="Moist Corp" width={1851} height={323} preload /></Link>
     <nav className="desktop-nav" aria-label="Primary navigation">
       {links.map(([label, href]) => <div className="nav-item" key={href}
         ref={href === "/products" ? collectionRef : undefined}
@@ -91,7 +91,16 @@ export default function Header() {
       </div>)}
     </nav>
     <div className="header-actions">
-      <Link href="/contact" className="nav-cta">Request an appointment <span>↗</span></Link>
+      <Link href="/contact" className="nav-cta sketch-cta">
+        <svg className="sketch-cta-frame" viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true">
+          <defs><pattern id="appointment-hatching" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M-2 10 10-2 M3 14 14 3" stroke="white" strokeOpacity=".14" strokeWidth=".7" /></pattern></defs>
+          <path d="M5 4 151 2 295 5 297 26 294 48 150 50 4 47 2 25Z" fill="currentColor" />
+          <path d="M5 4 151 2 295 5 297 26 294 48 150 50 4 47 2 25Z" fill="url(#appointment-hatching)" />
+          <path d="M3 7 148 4 297 3 295 25 297 46 150 48 3 50 5 26Z" fill="none" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
+        <span className="sketch-cta-label">Request an appointment</span>
+        <svg className="sketch-cta-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 19 14-14M7 5l12-.5L19 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </Link>
       <button ref={toggleRef} className="menu-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Close menu" : "Open menu"}><span /><span /></button>
     </div></div>
     <nav id="mobile-navigation" className="mobile-nav" data-open={open} inert={!open} aria-label="Mobile navigation">

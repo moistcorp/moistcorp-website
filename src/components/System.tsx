@@ -29,10 +29,3 @@ export function ProjectCTA() {
     <ArrowLink href="/contact">Request an appointment</ArrowLink>
   </section>;
 }
-
-export function StudioHero({ title, copy, image, alt }: { title: string; copy: string; image: string; alt: string }) {
-  return <section className="studio-masthead">
-    <Image src={image} alt={alt} fill preload sizes="100vw" />
-    <div><h1>{title}</h1><p>{copy}</p></div>
-  </section>;
-}

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions | Moist Corp",
-  description: "Terms and Conditions for Moist Corp — Clothing Manufacturer India.",
+  description: "Terms and Conditions for Moist Corp — Clothing Manufacturer.",
   alternates: { canonical: "/terms" },
   robots: { index: false, follow: true },
 };
@@ -77,7 +77,7 @@ export default function TermsPage() {
               These Terms and Conditions are governed by and construed in accordance
               with the laws of India. Any disputes arising in connection with these
               terms shall be subject to the exclusive jurisdiction of the courts
-              of Uttar Pradesh, India.
+              having jurisdiction over the dispute.
             </p>
 
             <h2>Changes to These Terms</h2>

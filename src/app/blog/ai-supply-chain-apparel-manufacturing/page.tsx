@@ -155,7 +155,7 @@ export default function BlogPost() {
             <hr className="blog-divider" />
 
             <p className="blog-cta-text">
-              Moist Corp is an integrated clothing manufacturer based in India, working with
+              Moist Corp is an integrated clothing manufacturer working with
               apparel brands across product development, sourcing, sampling, manufacturing,
               quality assurance and logistics. If you are looking for a more responsive
               manufacturing partner, <a href="/contact">initiate a project</a>.
