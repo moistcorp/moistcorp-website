@@ -1,146 +1,98 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
-
-type SubmissionState = "idle" | "submitting" | "success" | "error";
+import { Banner } from "@astryxdesign/core/Banner";
+import { Button } from "@astryxdesign/core/Button";
+import { FormEvent, useState } from "react";
 
 export default function ContactForm({ selectedProduct = "" }: { selectedProduct?: string }) {
-  const formRef = useRef<HTMLFormElement>(null);
-  const [submissionState, setSubmissionState] = useState<SubmissionState>("idle");
+  const [state, setState] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [error, setError] = useState("");
+  const pending = state === "submitting";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmissionState("submitting");
-
-    const formData = new FormData(event.currentTarget);
-    const payload = Object.fromEntries(formData.entries());
+    if (pending) return;
+    const form = event.currentTarget;
+    const payload = Object.fromEntries(new FormData(form));
+    setState("submitting");
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(20000),
       });
-
-      const result: { success?: boolean } = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error("Unable to submit inquiry.");
+      if (response.ok && (await response.json()).success) {
+        setState("success");
+        return;
       }
-
-      formRef.current?.reset();
-      setSubmissionState("success");
+      setError(response.status === 429
+        ? "Too many requests. Please wait 15 minutes before trying again."
+        : response.status === 400
+          ? "Check your name and email, then try again."
+          : "We couldn’t send your request. Your details are still here.");
     } catch {
-      setSubmissionState("error");
+      setError("We couldn’t confirm your request. Check your connection before trying again.");
     }
+    setState("error");
   }
 
-  const isSubmitting = submissionState === "submitting";
+  if (state === "success") {
+    return (
+      <div className="appointment-panel" role="status">
+        <Banner status="success" title="Request sent" description="We’ll email you to agree on a time. Your appointment isn’t booked yet." />
+      </div>
+    );
+  }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="contact-form">
-      {selectedProduct && <p className="selected-style">Enquiry for {selectedProduct}</p>}
-      <div className="honeypot" aria-hidden="true">
-        <label htmlFor="companyWebsiteConfirmation">Leave this field empty</label>
-        <input
-          id="companyWebsiteConfirmation"
-          type="text"
-          name="companyWebsiteConfirmation"
-          tabIndex={-1}
-          autoComplete="off"
-        />
-      </div>
-
-      <fieldset><legend><span>01</span> CONTACT DETAILS</legend><div className="form-grid">
-        <div>
-          <label htmlFor="firstName">First name <span>/ REQUIRED</span></label>
-          <input id="firstName" autoComplete="given-name" type="text" name="firstName" required maxLength={100} />
+    <form className="appointment-panel" onSubmit={handleSubmit} method="post" action="/api/contact">
+      <input type="text" name="companyWebsiteConfirmation" hidden tabIndex={-1} autoComplete="off" />
+      <fieldset disabled={pending}>
+        <label>
+          Full name
+          <input name="fullName" autoComplete="name" required pattern=".*\S.*" maxLength={200} />
+        </label>
+        <label>
+          Email address
+          <input name="email" type="email" autoComplete="email" required maxLength={254}
+            pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" title="Enter a complete email address, such as name@example.com" />
+        </label>
+        <label className="appointment-wide">
+          What are you making? <span>(optional)</span>
+          <textarea
+            name="message" rows={3} maxLength={5000}
+            defaultValue={selectedProduct ? `I’m interested in ${selectedProduct}. ` : ""}
+            placeholder="Share a style, quantity or target delivery date."
+          />
+        </label>
+        <details className="appointment-wide">
+          <summary>Add brand, phone or preferred time</summary>
+          <div className="appointment-extras">
+            <label>
+              Brand or company <span>(optional)</span>
+              <input name="company" autoComplete="organization" maxLength={150} />
+            </label>
+            <label>
+              Phone number <span>(optional)</span>
+              <input name="phone" type="tel" autoComplete="tel" maxLength={40} />
+            </label>
+            <label className="appointment-wide">
+              When can we reach you? <span>(optional)</span>
+              <input name="availability" placeholder="e.g. Weekday afternoons, IST" maxLength={150} />
+            </label>
+          </div>
+        </details>
+      </fieldset>
+      <Button type="submit" label={pending ? "Sending…" : "Request an appointment"}
+        className="appointment-submit" isLoading={pending} variant="primary" size="lg" width="100%" />
+      {state === "error" && (
+        <div role="alert">
+          <Banner status="error" title={error}
+            description={<>You can also email <a href="mailto:info@moistcorp.com">info@moistcorp.com</a>.</>} />
         </div>
-
-        <div>
-          <label htmlFor="lastName">Last name <span>/ REQUIRED</span></label>
-          <input id="lastName" autoComplete="family-name" type="text" name="lastName" required maxLength={100} />
-        </div>
-
-        <div>
-          <label htmlFor="company">Company name <span>/ REQUIRED</span></label>
-          <input id="company" autoComplete="organization" type="text" name="company" required maxLength={150} />
-        </div>
-
-        <div>
-          <label htmlFor="website">Website URL</label>
-          <input id="website" autoComplete="url" type="url" name="website" maxLength={200} />
-        </div>
-
-        <div>
-          <label htmlFor="email">Business email <span>/ REQUIRED</span></label>
-          <input id="email" autoComplete="email" type="email" name="email" required maxLength={254} />
-        </div>
-
-        <div>
-          <label htmlFor="phone">Phone number</label>
-          <input id="phone" autoComplete="tel" type="tel" name="phone" maxLength={40} />
-        </div>
-
-      </div></fieldset><fieldset><legend><span>02</span> PRODUCTION REQUIREMENTS</legend><div className="form-grid"><div>
-          <label htmlFor="quantity">Monthly order quantity <span>/ REQUIRED</span></label>
-          <select id="quantity" name="quantity" required defaultValue="">
-            <option value="">Select quantity</option>
-            <option value="50 - 200 pcs">50 - 200 pcs</option>
-            <option value="200 - 500 pcs">200 - 500 pcs</option>
-            <option value="500 - 1000 pcs">500 - 1000 pcs</option>
-            <option value="1000+ pcs">1000+ pcs</option>
-          </select>
-        </div>
-
-        <div>
-          <label htmlFor="category">Product category <span>/ REQUIRED</span></label>
-          <select id="category" name="category" required defaultValue="">
-            <option value="">Select product category</option>
-            <option value="T-Shirts">T-Shirts</option>
-            <option value="Hoodies">Hoodies</option>
-            <option value="Sweatshirts">Sweatshirts</option>
-            <option value="Shorts">Shorts</option>
-            <option value="Joggers">Joggers</option>
-            <option value="Multiple Products">Multiple Products</option>
-          </select>
-        </div>
-      </div></fieldset>
-
-      <fieldset><legend><span>03</span> PROJECT DETAILS</legend><div className="message-field">
-        <label htmlFor="message">Project details</label>
-        <textarea
-          defaultValue={selectedProduct ? `I’m interested in ${selectedProduct}. ` : ""}
-          id="message"
-          name="message"
-          rows={6}
-          maxLength={5000}
-          placeholder="Tell us about your products, target quantity, timelines and manufacturing requirements."
-        />
-      </div></fieldset>
-
-      <button type="submit" className="btn-primary" disabled={isSubmitting}>
-        {isSubmitting ? "SUBMITTING..." : "SUBMIT PROJECT ↗"}
-      </button>
-
-      <p
-        className={`form-status form-status-${submissionState}`}
-        role="status"
-        aria-live="polite"
-      >
-        {submissionState === "success" && (
-          <>
-            PROJECT RECEIVED. Your inquiry has been received.
-            <br />
-            Our team will get back to you shortly.
-          </>
-        )}
-        {submissionState === "error" && (
-          <>
-            We couldn&apos;t submit your inquiry. Please try again.
-          </>
-        )}
-      </p>
+      )}
     </form>
   );
 }

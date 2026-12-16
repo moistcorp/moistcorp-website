@@ -11,7 +11,6 @@ export type CaseStudy = {
   slug: "alienkind" | "grantiro";
   projectId: "MC-CS-001" | "MC-CS-002";
   client: string;
-  eyebrow: string;
   cardTitle: string;
   title: string;
   intro: string;
@@ -33,9 +32,8 @@ export const caseStudies: ReadonlyArray<CaseStudy> = [
     slug: "alienkind",
     projectId: "MC-CS-001",
     client: "Alienkind",
-    eyebrow: "Merchandise Development",
     cardTitle: "Merchandise Development",
-    title: "FROM MERCHANDISE IDEA TO LAUNCH.",
+    title: "Screen printing on 260 GSM French terry",
     intro:
       "Alienkind is a Bangalore-based fast-food brand that approached Moist Corp to develop a merchandise collection. We translated its graphic direction into heavyweight, production-ready T-shirts made from 260 GSM cotton French terry, then managed printing and finishing through launch.",
     metadata: [
@@ -112,9 +110,8 @@ export const caseStudies: ReadonlyArray<CaseStudy> = [
     slug: "grantiro",
     projectId: "MC-CS-002",
     client: "Grantiro",
-    eyebrow: "100-Piece Production Run",
     cardTitle: "100-Piece Production Run",
-    title: "A FOCUSED PRODUCTION RUN, EXECUTED.",
+    title: "A 100-piece production run",
     intro:
       "Grantiro is an Indian clothing brand that worked with Moist Corp to manufacture a production run of 100 pants. The project demonstrates Moist Corp's ability to execute focused production quantities through a structured manufacturing and quality-control process.",
     metadata: [

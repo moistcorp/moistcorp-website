@@ -9,12 +9,16 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.26",
+    "@astryxdesign/theme-neutral": "^0.7.26",
+    "@stylexjs/stylex": "^0.19.2",
     "next": "16.3.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "resend": "6.18.1"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.26",
     "@types/node": "^20",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19",

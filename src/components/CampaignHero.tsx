@@ -1,13 +1,26 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowLink } from "./System";
+import { caseStudies } from "@/lib/case-studies";
 
-type HeroImage = { src: string; alt: string; position?: string };
+export default function CampaignHero() {
+  const campaign = caseStudies.find(study => study.slug === "alienkind")!;
+  const image = campaign.images[0];
 
-export default function CampaignHero({ image }: { image: HeroImage }) {
-  return <section className="lookbook" aria-label="Moist Corp lookbook">
-    <Image src={image.src} alt={image.alt} fill preload sizes="100vw" style={{ objectFit: "cover", objectPosition: image.position }} />
-    <div className="lookbook-caption">
-      <h1>Where Great Brands Are Made</h1>
-      <p>Custom apparel and accessories, from the first sketch to the finished collection.</p>
-    </div>
-  </section>;
+  return (
+    <section className="lookbook">
+      <div className="lookbook-caption">
+        <h1>Custom apparel for your brand</h1>
+        <p>We develop samples, source fabrics and manufacture clothing and accessories in India. Orders start at 100 units per style.</p>
+        <div className="campaign-actions">
+          <ArrowLink href="/products">View collections</ArrowLink>
+          <Link href="/contact">Request a quote</Link>
+        </div>
+      </div>
+      <Link className="campaign-photo" href={`/case-studies/${campaign.slug}`}>
+        <Image src={image.src} alt={image.alt} fill preload sizes="(max-width: 760px) 100vw, 56vw" />
+        <span>Alienkind <span>260 GSM cotton French terry</span></span>
+      </Link>
+    </section>
+  );
 }

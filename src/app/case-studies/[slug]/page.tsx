@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PageTrail } from "@/components/Astryx";
 import { notFound } from "next/navigation";
 import { CaseStudyGallery, CaseStudyMedia } from "@/components/CaseStudy";
-import { ArrowLink, ProjectCTA, SystemLabel } from "@/components/System";
+import { ArrowLink, ProjectCTA } from "@/components/System";
 import { caseStudies, getCaseStudy } from "@/lib/case-studies";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -37,10 +37,10 @@ export default async function CaseStudyPage({ params }: Props) {
   return <main id="main-content" className="case-study-page">
     <article>
       <header className="case-study-hero grid-dark"><div className="container">
-        <div className="case-study-breadcrumb"><Link href="/case-studies">CASE STUDIES</Link><span>/</span><span>{study.projectId}</span></div>
+        <div className="case-study-breadcrumb"><PageTrail parent="Work" href="/case-studies" current={study.client} dark /></div>
         <div className="case-study-hero-grid">
-          <div><SystemLabel light>{study.eyebrow}</SystemLabel><h1>{study.client}</h1><h2>{study.title}</h2></div>
-          <div className="case-study-intro"><p>{study.intro}</p><div className="button-row"><ArrowLink href="/contact">INITIATE A PROJECT</ArrowLink><ArrowLink href="/capabilities" secondary>VIEW CAPABILITIES</ArrowLink></div></div>
+          <div><h1>{study.client}</h1><h2>{study.title}</h2></div>
+          <div className="case-study-intro"><p>{study.intro}</p><div className="button-row"><ArrowLink href="/contact">Start a project</ArrowLink><ArrowLink href="/capabilities" secondary>View capabilities</ArrowLink></div></div>
         </div>
         <dl className="case-study-metadata">{study.metadata.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       </div></header>

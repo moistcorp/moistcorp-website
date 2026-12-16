@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 
 export default function ProductsPage(){return <main id="main-content">
   <section className="section"><div className="container">
-    <header className="collection-heading"><h1>Collections</h1><p>Choose a department to explore its styles.</p></header>
-    <div className="collection-catalogue">{collections.map(collection => <Link href={`/collections/${collection.slug}`} key={collection.slug} className="collection-product">
-      <div className="collection-product-image"><Image src={collection.image} alt={collection.name} fill sizes="(max-width: 760px) 50vw, 33vw" /></div>
+    <header className="collection-heading"><h1>Collections</h1><p>Browse everyday clothing, activewear and bags.</p></header>
+    <div className="collection-catalogue department-list">{collections.map(collection => <Link href={`/collections/${collection.slug}`} key={collection.slug} className="collection-product">
+      <div className="collection-product-image"><Image src={collection.image} alt={collection.name} fill sizes="(max-width: 760px) 40vw, 33vw" /></div>
       <div className="collection-product-copy"><h2>{collection.name}</h2><p>{collection.description}</p></div>
     </Link>)}</div>
   </div></section>

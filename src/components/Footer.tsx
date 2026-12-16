@@ -4,7 +4,7 @@ import Link from "next/link";
 const groups = [
   { title: "Company", links: [["About us", "/about"], ["Our facilities", "/infrastructure"], ["Work", "/case-studies"], ["Journal", "/blog"]] },
   { title: "Explore", links: [["Custom", "/capabilities"], ["Collections", "/products"], ["Shop", "/shop"]] },
-  { title: "Contact", links: [["Request an appointment", "/contact"], ["info@moistcorp.com", "mailto:info@moistcorp.com"], ["Instagram", "https://instagram.com/moist.corp"], ["LinkedIn", "https://linkedin.com/company/moist-corp"]] },
+  { title: "Contact", links: [["Request an appointment", "/contact"], ["info@moistcorp.com", "mailto:info@moistcorp.com"], ["WhatsApp", "https://wa.me/919971510083"], ["Instagram", "https://instagram.com/moist.corp"], ["LinkedIn", "https://linkedin.com/company/moist-corp"]] },
 ];
 
 export default function Footer() {

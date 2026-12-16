@@ -19,7 +19,7 @@ const operations = [
 ];
 export default function InfrastructurePage(){return <main id="main-content">
   <h1 className="visually-hidden">Our facilities</h1>
-  <section className="section"><div className="container"><SectionHeader index="01" label="MANUFACTURING SEQUENCE" title={<>THE FLOOR,<br />BY FUNCTION.</>} copy="Production moves through defined areas with oversight at each stage." /><dl className="capability-details">{operations.map(([title,copy])=><div key={title}><dt>{title}</dt><dd>{copy}</dd></div>)}</dl></div></section>
-  <section className="section"><div className="container"><SectionHeader index="02" label="MANUFACTURING ARCHIVE" title="INSIDE THE OPERATION." copy="Production environments and apparel details from the Moist Corp archive." /><div className="facility-photo-grid">{archive.map(image => <div className="facility-photo" key={image.src}><Image src={image.src} alt={image.alt} fill sizes="(max-width: 760px) 100vw, 33vw" /></div>)}</div></div></section>
+  <section className="section"><div className="container"><SectionHeader title={"On the factory floor"} copy="Follow a garment from the cutting table to the packing line." /><dl className="capability-details">{operations.map(([title,copy])=><div key={title}><dt>{title}</dt><dd>{copy}</dd></div>)}</dl></div></section>
+  <section className="section"><div className="container"><SectionHeader title="Inside production" copy="Production environments and apparel details from the Moist Corp archive." /><div className="facility-photo-grid">{archive.map(image => <div className="facility-photo" key={image.src}><Image src={image.src} alt={image.alt} fill sizes="(max-width: 760px) 100vw, 33vw" /></div>)}</div></div></section>
   <ProjectCTA />
 </main>}

@@ -22,6 +22,8 @@ const allowedCategories = new Set([
 ]);
 
 type ContactPayload = {
+  fullName?: unknown;
+  availability?: unknown;
   firstName?: unknown;
   lastName?: unknown;
   company?: unknown;
@@ -35,8 +37,8 @@ type ContactPayload = {
 };
 
 type ContactDetails = {
-  firstName: string;
-  lastName: string;
+  name: string;
+  availability: string;
   company: string;
   email: string;
   phone: string;
@@ -117,6 +119,10 @@ function isRateLimited(ip: string) {
 }
 
 function validatePayload(payload: ContactPayload): ContactDetails | null {
+  // Older product enquiry forms still send separate names and order details.
+  const appointment = payload.fullName !== undefined;
+  const fullName = cleanSingleLineText(textValue(payload.fullName));
+  const availability = cleanSingleLineText(textValue(payload.availability));
   const firstName = cleanSingleLineText(textValue(payload.firstName));
   const lastName = cleanSingleLineText(textValue(payload.lastName));
   const company = cleanSingleLineText(textValue(payload.company));
@@ -128,9 +134,9 @@ function validatePayload(payload: ContactPayload): ContactDetails | null {
   const message = cleanEmailText(textValue(payload.message));
 
   if (
-    !firstName ||
-    !lastName ||
-    !company ||
+    (appointment ? !fullName : !firstName || !lastName || !company || !quantity || !category) ||
+    fullName.length > 200 ||
+    availability.length > 150 ||
     firstName.length > 100 ||
     lastName.length > 100 ||
     company.length > 150 ||
@@ -139,16 +145,16 @@ function validatePayload(payload: ContactPayload): ContactDetails | null {
     !isValidEmail(email) ||
     phone.length > 40 ||
     !isValidWebsite(website) ||
-    !allowedQuantities.has(quantity) ||
-    !allowedCategories.has(category) ||
+    (quantity && !allowedQuantities.has(quantity)) ||
+    (category && !allowedCategories.has(category)) ||
     message.length > 5000
   ) {
     return null;
   }
 
   return {
-    firstName,
-    lastName,
+    name: appointment ? fullName : `${firstName} ${lastName}`,
+    availability,
     company,
     email,
     phone,
@@ -163,13 +169,14 @@ function formatEmail(details: ContactDetails) {
   return [
     "New Moistcorp Inquiry",
     "",
-    `Name: ${details.firstName} ${details.lastName}`,
-    `Company: ${details.company}`,
-    `Business Email: ${details.email}`,
+    `Name: ${details.name}`,
+    `Preferred time: ${details.availability || "Not provided"}`,
+    `Company: ${details.company || "Not provided"}`,
+    `Email: ${details.email}`,
     `Telephone: ${details.phone || "Not provided"}`,
     `Website: ${details.website || "Not provided"}`,
-    `Quantity: ${details.quantity}`,
-    `Product Category: ${details.category}`,
+    ...(details.quantity ? [`Quantity: ${details.quantity}`] : []),
+    ...(details.category ? [`Product Category: ${details.category}`] : []),
     "",
     "Project Details:",
     details.message || "Not provided",
@@ -229,7 +236,8 @@ export async function POST(request: NextRequest) {
     const result = await resend.emails.send({
       from: sender,
       to: [recipient],
-      subject: `New Moistcorp Inquiry — ${details.company || details.firstName}`,
+      replyTo: details.email,
+      subject: `New Moistcorp Inquiry — ${details.company || details.name}`,
       text: formatEmail(details),
     });
 

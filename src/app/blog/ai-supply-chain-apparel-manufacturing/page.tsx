@@ -32,7 +32,7 @@ export default function BlogPost() {
         <div className="container narrow">
 
           {/* HEADER */}
-          <div className="blog-post-header"><p className="system-label">DOCUMENT / MC-INT-002</p>
+          <div className="blog-post-header" data-article-id="MC-INT-002">
             <span className="blog-tag">Manufacturing</span>
             <h1>
               Why AI Is Exposing the Broken Supply Chain Model in Apparel Manufacturing

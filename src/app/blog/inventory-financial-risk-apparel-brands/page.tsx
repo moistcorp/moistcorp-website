@@ -32,7 +32,7 @@ export default function BlogPostInventory() {
         <div className="container narrow">
 
           {/* HEADER */}
-          <div className="blog-post-header"><p className="system-label">DOCUMENT / MC-INT-001</p>
+          <div className="blog-post-header" data-article-id="MC-INT-001">
             <span className="blog-tag">Supply Chain</span>
             <h1>
               Why Inventory Is One of the Biggest Financial Risks for Apparel Brands
@@ -185,7 +185,7 @@ export default function BlogPostInventory() {
               Moist Corp is an integrated clothing manufacturer working with apparel
               brands on product development, sourcing, sampling, production, quality assurance,
               and logistics — with sample development within 72 hours and production cycles
-              under 35 days. If you want to reduce inventory risk and build a more responsive supply
+              under 30 days. If you want to reduce inventory risk and build a more responsive supply
               chain, <a href="/contact">initiate a project</a>.
             </p>
 

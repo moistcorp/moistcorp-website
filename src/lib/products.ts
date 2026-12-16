@@ -15,7 +15,6 @@ export type Product = {
     detail: string;
   }[];
   variantSection?: {
-    label: string;
     title: string;
     copy: string;
   };
@@ -80,7 +79,6 @@ export const products: readonly Product[] = [
       },
     ],
     variantSection: {
-      label: "PROGRAM 003 / PRODUCT EXAMPLES",
       title: "ONE PROGRAM. MULTIPLE DIRECTIONS.",
       copy: "Sweatshirt programs can be developed across artwork, wash and surface treatments while retaining controlled fit and construction.",
     },
@@ -150,7 +148,6 @@ export const products: readonly Product[] = [
       },
     ],
     variantSection: {
-      label: "PROGRAM 007 / ARTWORK EDITIONS",
       title: "ONE PROGRAM. THREE EDITIONS.",
       copy: "All three waffle full-sleeve designs share the same product program, with artwork and finishing specified by edition.",
     },
