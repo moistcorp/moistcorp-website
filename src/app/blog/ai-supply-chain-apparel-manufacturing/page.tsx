@@ -1,32 +1,12 @@
-import { Metadata } from "next";
+import { ArticleData, ReadingList } from "@/components/Journal";
+import { articleMetadata, supplyChain as article } from "@/lib/journal";
 
-export const metadata: Metadata = {
-  title: "Why AI Is Exposing the Broken Supply Chain Model in Apparel Manufacturing | Moist Corp",
-  description:
-    "AI is revealing a critical gap in how clothing brands manage their supply chains. Learn why faster insight without integrated manufacturing partners creates more risk, not less — and what modern apparel brands are doing differently.",
-  alternates: {
-    canonical: "https://moistcorp.com/blog/ai-supply-chain-apparel-manufacturing",
-  },
-  openGraph: {
-    title: "Why AI Is Exposing the Broken Supply Chain Model in Apparel Manufacturing | Moist Corp",
-    description:
-      "AI is revealing a critical gap in how clothing brands manage their supply chains — and why faster insight without integrated manufacturing partners creates more risk, not less.",
-    url: "https://moistcorp.com/blog/ai-supply-chain-apparel-manufacturing",
-    siteName: "Moist Corp",
-    locale: "en_IN",
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Why AI Is Exposing the Broken Supply Chain Model in Apparel Manufacturing | Moist Corp",
-    description:
-      "AI is revealing a critical gap in how clothing brands manage their supply chains — and what modern apparel brands are doing differently.",
-  },
-};
+export const metadata = articleMetadata(article);
 
 export default function BlogPost() {
   return (
     <main id="main-content">
+      <ArticleData article={article} />
 
       <article className="blog-article">
         <div className="container narrow">
@@ -165,6 +145,7 @@ export default function BlogPost() {
 
         </div>
       </article>
+      <ReadingList current={article.id} />
 
     </main>
   );

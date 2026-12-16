@@ -1,3 +1,4 @@
+import { ProjectLinks, SearchData } from "@/components/Discovery";
 import type { Metadata } from "next";
 import { PageTrail } from "@/components/Astryx";
 import { notFound } from "next/navigation";
@@ -20,7 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: study.seo.title,
     description: study.seo.description,
     alternates: { canonical: `/case-studies/${study.slug}` },
+    twitter: { title: study.seo.title, description: study.seo.description, card: "summary_large_image", images: [study.images[0].src] },
     openGraph: {
+      images: [study.images[0].src],
       title: study.seo.title,
       description: study.seo.description,
       url: `/case-studies/${study.slug}`,
@@ -35,6 +38,7 @@ export default async function CaseStudyPage({ params }: Props) {
   if (!study) notFound();
 
   return <main id="main-content" className="case-study-page">
+    <SearchData type="Article" name={study.seo.title} description={study.seo.description} image={study.images[0].src} path={`/case-studies/${slug}`} parent="Work" href="/case-studies" />
     <article>
       <header className="case-study-hero grid-dark"><div className="container">
         <div className="case-study-breadcrumb"><PageTrail parent="Work" href="/case-studies" current={study.client} dark /></div>
@@ -55,6 +59,15 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <CaseStudyGallery images={study.images.slice(1)} projectId={study.projectId} />
     </article>
+    <section className="container service-copy">
+      {slug === "alienkind" ? <>
+        <div><h2>How to brief a similar print</h2><p>Send the finished print width, the distance below the back collar and a reference for the washed fabric. Ask to see a trial on the same knit and colour as the production tee.</p></div>
+        <ProjectLinks service="brand-merchandise" guide="t-shirt-gsm-fabric-weight-guide" />
+      </> : <>
+        <div><h2>Planning a similar order?</h2><p>For a 100-pair run, send a size split that totals 100. Include the inseam, rise and waistband measurements for the base size and review artwork placement on the smallest leg panel.</p></div>
+        <ProjectLinks service="low-moq-clothing" guide="clothing-moq-100-piece-production-run" />
+      </>}
+    </section>
     <ProjectCTA />
   </main>;
 }

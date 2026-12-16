@@ -1,7 +1,21 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { SectionHeader } from "@/components/System";
+import { ReadingList } from "@/components/Journal";
 
-export const metadata: Metadata = { title: "Apparel Manufacturing Intelligence | Moist Corp", description: "Research on apparel manufacturing, inventory risk and supply chain operations from Moist Corp.", alternates: { canonical: "/blog" }, openGraph: { title: "Moist Corp Intelligence", description: "Research for better apparel production.", url: "/blog", type: "website" } };
-const posts=[{id:"MC-INT-001",slug:"inventory-financial-risk-apparel-brands",title:"Why Inventory Is One of the Biggest Financial Risks for Apparel Brands",category:"SUPPLY CHAIN",excerpt:"Why inventory exposure is a structural supply chain problem—not simply a forecasting problem."},{id:"MC-INT-002",slug:"ai-supply-chain-apparel-manufacturing",title:"Why AI Is Exposing the Broken Supply Chain Model in Apparel Manufacturing",category:"MANUFACTURING",excerpt:"Faster insight only creates advantage when the production structure can respond."}];
-export default function BlogPage(){return <main id="main-content"><section className="page-hero intelligence-hero grid-dark"><div className="container"><h1>RESEARCH FOR<br />BETTER PRODUCTION.</h1><p>Field reports on apparel manufacturing, supply chain risk and the operating systems behind responsive brands.</p></div></section><section className="section"><div className="container"><SectionHeader title="INTELLIGENCE INDEX." /><div className="intelligence-list">{posts.map((post,i)=><Link href={`/blog/${post.slug}`} key={post.id}><span>0{i+1}</span><div><small>{post.id} / {post.category}</small><h2>{post.title}</h2><p>{post.excerpt}</p></div><footer><time dateTime="2026-06-08">08 JUN 2026</time><strong>READ REPORT ↗</strong></footer></Link>)}</div></div></section></main>}
+const title = "Clothing manufacturing guides for brands | Moist Corp";
+const description = "Practical guides to finding a garment manufacturer in India, planning your first order, choosing T-shirt fabrics and managing inventory.";
+
+export const metadata: Metadata = {
+  title, description, alternates: { canonical: "/blog", types: { "application/rss+xml": "/feed.xml" } },
+  openGraph: { title, description, url: "/blog", type: "website", images: ["/factory-6.jpeg"] },
+  twitter: { title, description, card: "summary_large_image", images: ["/factory-6.jpeg"] },
+};
+
+export default function BlogPage() {
+  return <main id="main-content" className="journal-index">
+    <header><h1>Clothing manufacturing guides</h1>
+      <p>Plan your first production run with costing examples, sample checklists and lessons from Moist Corp’s work in India.</p>
+    </header>
+    <ReadingList all />
+    <a className="feed-link" href="/feed.xml">Subscribe via RSS</a>
+  </main>;
+}

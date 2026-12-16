@@ -16,8 +16,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const collection = collections.find(item => item.slug === slug);
   if (!collection) return {};
+  const title = `${collection.name} Collection | Moist Corp`;
+  const preview = { title, description: collection.description, images: [collection.image] };
   return {
-    title: `${collection.name} Collection | Moist Corp`,
+    title,
+    openGraph: { ...preview, type: "website", url: `/collections/${slug}` },
+    twitter: { ...preview, card: "summary_large_image" },
     description: collection.description,
     alternates: { canonical: `/collections/${slug}` },
   };

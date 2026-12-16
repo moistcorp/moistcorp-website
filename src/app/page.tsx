@@ -10,7 +10,7 @@ import { caseStudies } from "@/lib/case-studies";
 export const metadata: Metadata = {
   title: "Moist Corp | Custom Apparel Manufacturing in India",
   description: "Moist Corp makes custom apparel and accessories in India, from fabric sourcing and sampling to quality checks and delivery.",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: { title: "Moist Corp | Custom Apparel Manufacturing in India", description: "Custom clothing and accessories made in India, from first sample to delivery.", url: "/", siteName: "Moist Corp", images: ["/factory-6.jpeg"], locale: "en_IN", type: "website" },
   twitter: { card: "summary_large_image", title: "Moist Corp | Custom Apparel Manufacturing in India", description: "Custom clothing and accessories made in India, from first sample to delivery.", images: ["/factory-6.jpeg"] },
 };
@@ -29,7 +29,7 @@ export default function Home() {
       <span>Brands we work with</span>
       <div className="trust-logos">
         {[["alienkind", "Alienkind"], ["octoloom", "Octoloom"], ["grantiro", "Grantiro"], ["farborn", "Farborn"], ["vineyard", "Vineyard Vines"], ["kappa", "Kappa"], ["bluorng", "Bluorng"], ["superdry", "Superdry"], ["true-religion", "True Religion"]].map(([slug, name]) => (
-          <div key={slug}><Image src={`/${slug}-trust.png`} alt={name} width={200} height={100} className={`trust-logo trust-logo-${slug}`} /></div>
+          <div key={slug}><Image src={`/${slug}-trust.png`} alt={name} width={200} height={100} sizes="(max-width:900px) 25vw, 9vw" className={`trust-logo trust-logo-${slug}`} /></div>
         ))}
       </div>
     </section>

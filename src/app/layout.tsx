@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { organizationId } from "@/lib/journal";
 import localFont from "next/font/local";
 
 const inter = localFont({
@@ -12,19 +13,26 @@ const mono = localFont({
   ],
   variable: "--font-mono", display: "swap", preload: false,
 });
+import { Traffic } from "@/components/Traffic";
 import Header from "./components/header";
 import Footer from "@/components/Footer";
 import { SiteTheme } from "@/components/Astryx";
 import "./globals.css";
+import "./discovery.css";
 
 export const metadata: Metadata = {
+  alternates: { types: { "application/rss+xml": "/feed.xml" } },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : {},
+  },
   metadataBase: new URL("https://moistcorp.com"),
   title: {
     default: "Moist Corp | Clothing Manufacturer",
     template: "%s",
   },
   description:
-    "Moist Corp is a clothing manufacturer helping apparel brands with product development, sourcing, manufacturing, quality assurance and logistics.",
+    "Moist Corp develops and manufactures clothing in India through its own factories in Delhi NCR and partner factories in Tirupur. Orders start at 100 units per style.",
   keywords: [
     "clothing manufacturer",
     "apparel manufacturer",
@@ -36,29 +44,26 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Moist Corp | Clothing Manufacturer",
     description:
-      "Moist Corp is a clothing manufacturer helping apparel brands with product development, sourcing, manufacturing, quality assurance and logistics.",
+      "Moist Corp develops and manufactures clothing in India through its own factories in Delhi NCR and partner factories in Tirupur. Orders start at 100 units per style.",
     siteName: "Moist Corp",
     locale: "en_IN",
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Moist Corp | Clothing Manufacturer",
-    description:
-      "Moist Corp is a clothing manufacturer helping apparel brands with product development, sourcing, manufacturing, quality assurance and logistics.",
-  },
+  twitter: { card: "summary_large_image" },
 };
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  additionalType: "https://schema.org/Manufacturer",
+  "@id": organizationId,
   name: "Moist Corp",
   url: "https://moistcorp.com",
   logo: "https://moistcorp.com/moist-wordmark.png",
   description:
-    "Moist Corp is a clothing manufacturer helping apparel brands with product development, sourcing, manufacturing, quality assurance and logistics.",
+    "Moist Corp develops and manufactures clothing in India through its own factories in Delhi NCR and partner factories in Tirupur. Orders start at 100 units per style.",
   email: "info@moistcorp.com",
+  areaServed: "Worldwide",
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", email: "info@moistcorp.com", url: "https://moistcorp.com/contact" },
   sameAs: [
     "https://instagram.com/moist.corp",
     "https://linkedin.com/company/moist-corp",
@@ -81,6 +86,7 @@ export default function RootLayout({
         />
 
         <SiteTheme>
+          <Traffic />
           <Header />
           {children}
           <Footer />

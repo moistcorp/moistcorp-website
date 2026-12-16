@@ -1,3 +1,4 @@
+import { enquirySource } from "@/lib/metrics";
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
@@ -22,6 +23,7 @@ const allowedCategories = new Set([
 ]);
 
 type ContactPayload = {
+  attribution?: unknown;
   fullName?: unknown;
   availability?: unknown;
   firstName?: unknown;
@@ -232,19 +234,24 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    const traffic = enquirySource(payload.attribution);
     const resend = new Resend(apiKey);
     const result = await resend.emails.send({
       from: sender,
       to: [recipient],
       replyTo: details.email,
       subject: `New Moistcorp Inquiry — ${details.company || details.name}`,
-      text: formatEmail(details),
+      text: [
+        formatEmail(details),
+        ...(traffic ? ["", `Referral: ${traffic.source}`, `Entry page: ${traffic.landing || "Unknown"}`, `Previous page: ${traffic.previous || "None"}`] : []),
+      ].join("\n"),
     });
 
     if (result.error) {
       return jsonError("Unable to submit inquiry.", 502);
     }
 
+    if (traffic) console.info("site-metric", JSON.stringify({ event: "enquiry", ...traffic }));
     return NextResponse.json({ success: true });
   } catch {
     return jsonError("Unable to submit inquiry.", 502);

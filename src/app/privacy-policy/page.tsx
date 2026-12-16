@@ -15,7 +15,7 @@ export default function PrivacyPage() {
 
           <div className="blog-post-header">
             <h1>Privacy Policy</h1>
-            <p className="blog-post-meta">Last updated: June 2026</p>
+            <p className="blog-post-meta">Last updated: December 2026</p>
           </div>
 
           <div className="blog-post-body">
@@ -29,8 +29,7 @@ export default function PrivacyPage() {
             <p>
               When you submit an inquiry or contact form on our website, we collect the
               information you provide — including your name, email address, phone number,
-              company name, and project details. We do not collect any information
-              automatically beyond standard web server logs.
+              company name, and project details. We also collect the limited site usage measurements described below.
             </p>
 
             <h2>How We Use Your Information</h2>
@@ -50,10 +49,14 @@ export default function PrivacyPage() {
               only for as long as is necessary to respond to and manage your inquiry.
             </p>
 
-            <h2>Cookies</h2>
+            <h2>Cookies and site measurements</h2>
             <p>
-              Our website does not use tracking cookies or third-party analytics tools.
-              No personal data is collected through cookies.
+              We use no tracking cookies or third-party analytics tools. Our server logs
+              record visits to public pages, broad referral sources and page performance.
+              When you send an enquiry, we include the referral category, entry page and
+              preceding page in our internal email to understand how customers find us.
+              These measurements exclude search terms, full referrer URLs and form answers.
+              We skip them when your browser signals Do Not Track or Global Privacy Control.
             </p>
 
             <h2>Third-Party Links</h2>

@@ -1,5 +1,6 @@
 "use client";
 
+import { attribution } from "./Traffic";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
 import { FormEvent, useState } from "react";
@@ -20,7 +21,7 @@ export default function ContactForm({ selectedProduct = "" }: { selectedProduct?
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, attribution: attribution() }),
         signal: AbortSignal.timeout(20000),
       });
       if (response.ok && (await response.json()).success) {

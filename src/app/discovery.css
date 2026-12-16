@@ -1,0 +1,29 @@
+.discover,.service-copy { padding-block:clamp(40px,5vw,76px); }
+.discover h2,.service-copy h2 { font-size:clamp(26px,2.75vw,40px); line-height:1.12; letter-spacing:-.035em; }
+.discover-grid,.service-copy { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:6vw; }
+.discover-grid { margin-top:24px; }
+.discover-grid a { display:flex; justify-content:space-between; gap:16px; align-items:center; padding:20px 0; border-top:1px solid var(--line); line-height:1.4; }
+.discover-grid a:hover { color:var(--cobalt); }
+.service-page { padding-top:32px; }
+.service-page nav { flex-wrap:wrap; }
+.service-page nav ol { flex-wrap:wrap; }
+.service-intro { display:grid; grid-template-columns:1.1fr 1fr; gap:6vw; align-items:center; padding-block:40px; }
+.service-intro>div { position:relative; aspect-ratio:6/5; background:#f1f2ee; }
+.service-intro img { object-fit:contain; }
+.service-intro h1 { font-size:clamp(36px,4.6vw,72px); line-height:1.06; letter-spacing:-.045em; text-wrap:balance; }
+.service-intro p,.service-copy p { margin:20px 0; line-height:1.65; font-size:17px; color:var(--gray-700); }
+.production-facts { display:grid; grid-template-columns:repeat(3,1fr); border-block:1px solid var(--line); padding-block:24px; gap:16px; }
+.production-facts dt { color:var(--gray-700); font-size:14px; margin-bottom:8px; }
+.production-facts dd { font-size:clamp(18px,2vw,28px); letter-spacing:-.025em; }
+.project-links { display:grid; align-content:center; }
+.project-links a,.service-copy section>a { display:block; color:var(--cobalt); padding:12px 0; line-height:1.5; text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:760px) {
+  .discover-grid,.service-copy,.production-facts,.service-intro { grid-template-columns:minmax(0,1fr); }
+  .service-copy { gap:20px; }
+  .service-intro { padding-block:28px; }
+  .service-intro>div { aspect-ratio:4/3; }
+  .production-facts div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:baseline; }
+  .production-facts dt { margin:0; }
+  .production-facts dd { font-size:16px; }
+}
+.feed-link { display:inline-block; padding-block:20px; color:var(--cobalt); text-decoration:underline; }

@@ -18,7 +18,7 @@ export default function CampaignHero() {
         </div>
       </div>
       <Link className="campaign-photo" href={`/case-studies/${campaign.slug}`}>
-        <Image src={image.src} alt={image.alt} fill preload sizes="(max-width: 760px) 100vw, 56vw" />
+        <Image src={image.src} alt={image.alt} fill loading="eager" fetchPriority="high" sizes="(max-width: 760px) 100vw, 56vw" />
         <span>Alienkind <span>260 GSM cotton French terry</span></span>
       </Link>
     </section>

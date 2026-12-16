@@ -50,7 +50,7 @@ export const products: readonly Product[] = [
     slug: "sweatshirts",
     name: "Sweatshirts",
     summary: "Crewneck and specialty sweatshirt programs with controlled structure and consistent finishing.",
-    images: ["/products/sweatshirt-4.png", "/products/sweatshirt-5.png"],
+    images: ["/products/sweatshirt-4.webp", "/products/sweatshirt-5.webp"],
     fabric: ["Brushed fleece", "French terry", "Cotton-rich blends", "Recycled fibre options"],
     fit: ["Regular", "Relaxed", "Oversized", "Drop-shoulder development"],
     construction: ["Crew or specialty neckline", "Set-in or raglan sleeve", "Rib cuff, neck and hem", "Reinforced stress points"],
@@ -59,12 +59,12 @@ export const products: readonly Product[] = [
     variants: [
       {
         name: "Floral Gradient",
-        image: "/products/sweatshirt-4.png",
+        image: "/products/sweatshirt-4.webp",
         detail: "Crewneck sweatshirt with monochrome floral artwork and a gradient screen-print treatment.",
       },
       {
         name: "Distressed Gradient",
-        image: "/products/sweatshirt-5.png",
+        image: "/products/sweatshirt-5.webp",
         detail: "Oversized crewneck with gradient screen printing and distressed surface detailing.",
       },
       {

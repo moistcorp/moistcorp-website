@@ -68,7 +68,7 @@ export default function Header() {
   }, [collectionsOpen]);
 
   return <header className="site-header"><div className="header-shell">
-    <Link className="brand" href="/" onClick={() => setOpen(false)} aria-label="Moist Corp home"><Image src="/moist-wordmark.png" alt="Moist Corp" width={1851} height={323} preload /></Link>
+    <Link className="brand" href="/" onClick={() => setOpen(false)} aria-label="Moist Corp home"><Image src="/moist-wordmark.png" alt="Moist Corp" width={1851} height={323} sizes="(max-width:1000px) 150px, (max-width:1400px) 15vw, 210px" loading="eager" /></Link>
     <nav className="desktop-nav" aria-label="Primary navigation">
       {links.map(([label, href]) => <div className="nav-item" key={href}
         ref={href === "/products" ? collectionRef : undefined}

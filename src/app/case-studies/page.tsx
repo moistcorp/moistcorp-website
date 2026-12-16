@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     title: "Apparel Manufacturing Case Studies | Moist Corp",
     description: "Selected project records from Moist Corp.",
     url: "/case-studies",
+    images: [caseStudies[0].images[0].src],
     type: "website",
   },
 };
