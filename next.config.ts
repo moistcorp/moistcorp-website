@@ -2,6 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  // Serve the standalone studio at the root and keep existing deep links and APIs.
+  async rewrites() {
+    return {
+      beforeFiles: [{ source: "/", destination: "/studio/index.html" }],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       {

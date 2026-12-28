@@ -1,0 +1,156 @@
+const contacts = {
+ Instagram:'https://instagram.com/moist.corp', LinkedIn:'https://linkedin.com/company/moist-corp',
+ WhatsApp:'https://wa.me/919971510083', 'info@moistcorp.com':'mailto:info@moistcorp.com'
+};
+const linkTo = key => '<a href="'+contacts[key]+'" '+(key.includes('@')?'':'target="_blank" rel="noopener"')+'>'+key+'</a>';
+const sampleSizes={tshirt:'1919/2400',hoodie:'1280/1230',sweatshirt:'720/960'};
+const photoNames={
+ p1545:'Black panels printed with yellow and white rings along the print table',
+ p0932:'Checking the shoulder width of a red sample with a green tape measure',
+ p1313:'Two mint and silver prints side by side on black panels',
+ p1510:'Mint helmet emblem and ink detail on folded black fabric',
+ p1458:'Six printed neck labels from XS to XXL',
+ p1433:'Black and red swing tags beside the fabric labels',
+ pring:'Yellow and silver rings on a finished black T-shirt',
+ p0886:'Cobalt blue T-shirt with white chest graphics on the workbench',
+ tshirt:'Washed teal T-shirt hanging from the screen racks', hoodie:'Sand-coloured utility hoodie with patch pockets', sweatshirt:'Olive crewneck sweatshirt on a wooden hanger',
+ f1:'Exterior of the Greater Noida facility', f2:'Alienkind T-shirt panels on the table', f4:'Yellow graphic T-shirt draped across a rail', f5:'Garment panels on long printing tables', f6:'Screen printing equipment on the factory floor',
+ a0:'Back of the cobalt blue Alienkind T-shirt', a1:'Blue and silver artwork printed on black', a2:'Green artwork printed on black', a3:'The screen print on cobalt French terry', a4:'A close look at the ink on black fabric',
+ g0:'Front of the Grantiro daisy pants', g1:'Embroidered daisies along the side of the pants'
+};
+const src=k=>'/studio/small/'+k+'.webp';
+const original=k=>'/studio/photos/'+k+(k[0]==='f'||k in sampleSizes?'.jpg':'.webp');
+const projects={
+ samples:{title:'Samples',photos:Object.keys(sampleSizes)},
+ alienkind:{title:'Alienkind',sub:'Screen-printed T-shirts',detail:'260 GSM cotton French terry',photos:['p1545','p0932','p1313','p1510','f2','p1458','p1433','pring','a1','a4','a2','p0886','a3','a0']},
+ grantiro:{title:'Grantiro',sub:'Embroidered pants',detail:'100-piece production run',photos:['g0','g1']},
+ factory:{title:'Factory',sub:'Greater Noida, India',photos:['f5','f6','f4','f2','f1']}
+};
+const $=s=>document.querySelector(s);
+const nav={work:'Work',factory:'Factory',about:'About',contact:'Contact'};
+const hand=handwriting;
+document.body.insertAdjacentHTML('afterbegin',stitches());
+$('header').innerHTML='<a class="name" href="#/" aria-label="Moist Corp home">'+hand('Moist Corp',1.33,4)+'</a><div class="social">'+linkTo('Instagram')+linkTo('LinkedIn')+'</div><nav aria-label="Main">'+Object.entries(nav).map(([id,text])=>'<a href="#/'+id+'">'+text+'</a>').join('')+'</nav>';
+$('footer').innerHTML='<a href="#/">Moist Corp</a><div>'+linkTo('Instagram')+' '+linkTo('LinkedIn')+'</div>'+linkTo('info@moistcorp.com');
+const items=[
+ // name, left, top, width, angle, target
+ ['tones',4,11,11,-17,'factory'],
+ ['f5',16,7,27,-6,'factory'],
+ ['swatch',40,16,20,-12,'factory'],
+ ['pattern',64,5,28,-16,'work'],
+ ['a0',43,0,18,12,'work/alienkind'],
+ ['thread',22,0,14,-12,'factory'],
+ ['g0',72,25,17,11,'work/grantiro'],
+ ['label',35,23,23,-8,'work'],
+ ['tape',11,25,19,9,'about'],
+ ['scissors',79,13,19,-12,'work'],
+ ['p0932',51,31,19,7,'work/alienkind']
+];
+const cells={swatch:[0,0,'Blue fabric swatch'],pattern:[2,1,'Pattern for a T-shirt'],thread:[0,1,'Red thread'],label:[1,0,'Moist Corp woven label'],tape:[1,1,'Measuring tape'],scissors:[2,0,'Tailoring scissors']};
+function object(id){
+ if(id==='tones')return '<span class="shades" aria-hidden="true">'+['#07532a','#078541','#15a44e','#55b66c','#86d396','#b2e6b5','#d4eed2'].map((c,i)=>'<i style="background:'+c+'"><small>G–0'+(i+1)+'</small></i>').join('')+'<b>GREEN</b></span>';
+ if(cells[id]){
+   const [x,y]=cells[id];
+   return '<span aria-hidden="true" class="cut" style="background-position:'+x*50+'% '+y*100+'%"></span>';
+ }
+ return '<img draggable="false" alt="" src="'+src(id)+'">'+(id==='a0'?'<span class="mask"></span>':'');
+}
+function tabletop(){
+ return items.map(([id,x,y,w,r,target])=>{
+ let label=cells[id]?.[2]||photoNames[id]||'Colour card';
+ return '<a class="piece '+id+'" draggable="false" aria-label="'+label+' – open '+target.split('/').pop()+'" href="#/'+target+'" style="--x:'+x+'%;--y:'+y+'%;--w:'+w+'%;--r:'+r+'deg">'+object(id)+'</a>'
+ }).join('');
+}
+function home(){
+ return '<section class="intro"><h1 class="note">'+
+ ['We make clothes for brands.','From the first sample to the','final stitch, right here in','Greater Noida, India.'].map(t=>hand(t,1.28,2.75)).join('')+
+ '</h1><div class="prompt"><a class="ink-link" href="#/work">'+hand('View our work',1.75)+'</a><p>'+hand('Move things around',1.1,2.4)+'</p></div></section>'+
+ '<section class="table" aria-label="On the cutting table. Drag objects to move them or select one to explore.">'+tabletop()+'</section>'+
+ '<div class="below"><a href="#/work" class="ink-link">'+hand('All client work',1.45)+'</a><button class="reset">Reset table</button></div>';
+}
+function work(){
+ return '<section class="title"><h1>'+hand('Client work')+'</h1></section><section class="work">'+['alienkind','grantiro'].map((key,i)=>{
+  const p=projects[key];
+  return '<a class="project" href="#/work/'+key+'"><div class="caption"><h2>'+p.title+'</h2><span>'+p.sub+'</span></div><div class="cover"><img src="'+src(i?'g0':'a0')+'" alt="'+photoNames[i?'g0':'a0']+'"><img src="'+src(i?'g1':'p1545')+'" alt="'+photoNames[i?'g1':'p1545']+'"></div></a>';
+ }).join('')+'</section><section class="samples"><h2>'+hand('Samples')+'</h2><div class="samplePhotos">'+projects.samples.photos.map((k,i)=>
+  '<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img loading="lazy" style="aspect-ratio:'+sampleSizes[k]+'" src="'+src(k)+'" alt="'+photoNames[k]+'"></button>'
+ ).join('')+'</div></section>';
+}
+function gallery(key){
+ const p=projects[key], factory=key==='factory', next=key==='grantiro'?'alienkind':'grantiro';
+ return '<section class="title">'+(factory?'':'<a class="back" href="#/work">All work</a>')+'<h1>'+hand(p.title)+'</h1><p>'+p.sub+(p.detail?' &nbsp; · &nbsp; '+p.detail:'')+'</p></section><section class="gallery '+key+'">'+p.photos.map((k,i)=>'<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img '+(i>1?'loading="lazy"':'')+' style="aspect-ratio:'+ (k==='pring'?'9/16':k==='p1458'?'1926/2048':k==='a0'?'2/3':k==='f5'?'4/5':k[0]==='g'?'1792/2400':k[0]==='a'?'4/5':'3/4') +'" src="'+src(k)+'" alt="'+photoNames[k]+'"></button>').join('')+'</section><div class="next">'+(factory?'<a href="#/work">Client work</a>':'<a href="#/work">All work</a><a href="#/work/'+next+'">Next project &nbsp;·&nbsp; '+projects[next].title+'</a>')+'</div>';
+}
+function about(){
+ return '<section class="split"><div class="paper"><h1>'+hand('About us')+'</h1><p>We’re Moist Corp, a clothing manufacturer based in Greater Noida, India.</p><p>We help brands choose fabrics, develop samples and produce garments. We handle cutting, stitching, printing, embroidery and the final checks before packing.</p><a class="ink-link" href="#/contact">'+hand('Get in touch',1.55)+'</a></div><a class="portrait" href="#/factory" aria-label="See the factory"><img src="'+src('f6')+'" alt="'+photoNames.f6+'"><span class="mask"></span></a></section>';
+}
+function contact(){
+ return '<section class="split contact"><div class="paper"><h1>'+hand('Get in touch')+'</h1><p>Send us a sketch, a reference photo or a sample you’d like to make.</p><div class="address">'+linkTo('info@moistcorp.com')+linkTo('WhatsApp')+linkTo('Instagram')+'</div><p>Greater Noida, Uttar Pradesh, India</p></div><div class="contact-art">'+object('pattern')+object('label')+'</div></section>';
+}
+function dragSetup(){
+ const table=$('.table');
+ let top=15;
+ for(const el of table.children){
+  let ptr=null,moved=false,tx=0,ty=0;
+  // Let a vertical swipe scroll, but keep a sideways drag or a held object on the table.
+  el.addEventListener('touchmove',e=>{
+   if(!ptr||e.touches.length!==1||!e.cancelable)return;
+   if(!ptr.gesture){
+    const t=e.touches[0], horizontal=Math.abs(t.clientX-ptr.x)>Math.abs(t.clientY-ptr.y);
+    ptr.gesture=horizontal||performance.now()-ptr.time>170?'drag':'scroll';
+   }
+   if(ptr.gesture==='drag')e.preventDefault();
+  },{passive:false});
+  el.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   moved=false;ptr={time:performance.now(),id:e.pointerId,x:e.clientX,y:e.clientY,oldX:tx,oldY:ty,b:el.getBoundingClientRect(),area:table.getBoundingClientRect()};
+   el.setPointerCapture(e.pointerId);
+  };
+  el.onpointermove=e=>{
+   if(!ptr||e.pointerId!==ptr.id)return;
+   const dx=e.clientX-ptr.x,dy=e.clientY-ptr.y;
+   if(e.pointerType==='touch'&&(ptr.gesture==='scroll'||(!ptr.gesture&&Math.abs(dy)>Math.abs(dx)&&performance.now()-ptr.time<170)))return;
+   if(!moved&&Math.hypot(dx,dy)<6)return;
+   if(!moved){el.style.zIndex=++top;el.classList.add('moving');moved=true}
+   const {b,area,oldX,oldY}=ptr;
+   tx=oldX+Math.max(area.left-b.left,Math.min(dx,area.right-b.right));
+   ty=oldY+Math.max(area.top-b.top-16,Math.min(dy,area.bottom-b.bottom));
+   el.style.translate=tx+'px '+ty+'px';
+  };
+  el.onlostpointercapture=()=>{ptr=null;el.classList.remove('moving')};
+  el.onclick=e=>{if(moved&&e.detail){e.preventDefault();moved=false}};
+ }
+ $('.reset').onclick=()=>{table.innerHTML=tabletop();dragSetup()};
+}
+let album,current;
+const viewer=$('#viewer');
+function showImage(index){
+ current=(index+album.photos.length)%album.photos.length;
+ let id=album.photos[current];
+ $('#fullPhoto').src=src(id);
+ const big=new Image();big.onload=()=>{if(viewer.open && album.photos[current]===id)$('#fullPhoto').src=big.src};big.src=original(id);$('#fullPhoto').alt=photoNames[id];
+ $('#series').textContent=album.title;
+ $('#progress').textContent=(current+1)+' / '+album.photos.length;
+}
+$('#prevPhoto').onclick=()=>showImage(current-1);
+$('#nextPhoto').onclick=()=>showImage(current+1);
+$('#closePhoto').onclick=()=>viewer.close();
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')showImage(current-1);if(e.key==='ArrowRight')showImage(current+1)};
+viewer.onclick=e=>{if(e.target.classList.contains('full')||e.target===viewer)viewer.close()};
+let swipe;
+$('.full').ontouchstart=e=>{swipe=e.touches.length===1?e.touches[0].clientX:null};
+$('.full').ontouchend=e=>{if(swipe===null)return;const d=swipe-e.changedTouches[0].clientX;if(Math.abs(d)>48)showImage(current+Math.sign(d));swipe=null};
+function render(){
+ const [page,id]=location.hash.slice(2).split('/');
+ const key=page==='factory'?'factory':page==='work'&&['alienkind','grantiro'].includes(id)?id:'';
+ const title=projects[key]?.title||nav[page];
+ viewer.close();
+ document.title=title?title+' — Moist Corp':'Moist Corp — Apparel manufacturing in India';
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#/'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const main=$('main');
+ main.innerHTML=key?gallery(key):page==='work'?work():page==='about'?about():page==='contact'?contact():home();
+ if($('.table'))dragSetup();
+ for(const btn of document.querySelectorAll('.photo')) btn.onclick=()=>{album=projects[key||'samples'];showImage(Number(btn.dataset.index));viewer.showModal()};
+ main.focus({preventScroll:true});window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);
+render();
