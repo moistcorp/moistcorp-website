@@ -5,6 +5,19 @@ const contacts = {
 const linkTo = key => '<a href="'+contacts[key]+'" '+(key.includes('@')?'':'target="_blank" rel="noopener"')+'>'+key+'</a>';
 const sampleSizes={tshirt:'1919/2400',hoodie:'1280/1230',sweatshirt:'720/960'};
 const photoNames={
+ 'ak-swatches':'Red and white fabric swatches beside a pair of tailoring shears',
+ 'ak-white':'Green and blue screen print on a white Alienkind T-shirt',
+ 'ak-red':'Folded red T-shirt with a white chest print and black neck label',
+ 'ak-mint':'Packed black Alienkind T-shirt with mint graphics',
+ 'ak-yellow':'Black Alienkind T-shirt with yellow print in clear packaging',
+ 'gt-cord':'Black drawcord and metal eyelets on Grantiro daisy sweatpants',
+ 'gt-tape':'Checking the length of a daisy sweatpant leg with a green tape measure',
+ 'gt-waist':'Rows of stitching on the gathered waistband',
+ 'gt-pocket':'Side pocket and white daisy on black fabric',
+ 'fb-front':'White Farborn chest print on a charcoal sleeveless panel',
+ 'fb-print':'White Farborn lettering on a charcoal back panel',
+ 'fb-chest':'Ribbed neckline and small white Farborn chest graphic',
+ 'fb-back':'Farborn athlete graphic across the back of a black sleeveless top',
  p1545:'Black panels printed with yellow and white rings along the print table',
  p0932:'Checking the shoulder width of a red sample with a green tape measure',
  p1313:'Two mint and silver prints side by side on black panels',
@@ -19,11 +32,31 @@ const photoNames={
  g0:'Front of the Grantiro daisy pants', g1:'Embroidered daisies along the side of the pants'
 };
 const src=k=>'/studio/small/'+k+'.webp';
-const original=k=>'/studio/photos/'+k+(k[0]==='f'||k in sampleSizes?'.jpg':'.webp');
+const original=k=>'/studio/photos/'+k+(/^f[0-9]+$/.test(k)||k in sampleSizes?'.jpg':'.webp');
+const photoSizes={
+ 'ak-swatches':'9/16','ak-red':'4/3','ak-mint':'4/3','ak-yellow':'4/3',
+ 'gt-waist':'4/3','fb-chest':'8/5',pring:'9/16',p1458:'1926/2048',
+ a0:'2/3',a1:'4/5',a2:'4/5',a3:'4/5',a4:'4/5',f5:'4/5',g0:'1792/2400',g1:'1792/2400'
+};
+const clientOrder=['alienkind','grantiro','farborn'];
 const projects={
  samples:{title:'Samples',photos:Object.keys(sampleSizes)},
- alienkind:{title:'Alienkind',sub:'Screen-printed T-shirts',detail:'260 GSM cotton French terry',photos:['p1545','p0932','p1313','p1510','f2','p1458','p1433','pring','a1','a4','a2','p0886','a3','a0']},
- grantiro:{title:'Grantiro',sub:'Embroidered pants',detail:'100-piece production run',photos:['g0','g1']},
+ alienkind:{
+  title:'Alienkind',sub:'Screen-printed T-shirts',detail:'260 GSM cotton French terry',
+  cover:['a0','ak-white'],
+  photos:['p1545','ak-white','ak-swatches','p0932','p1313','p1510','f2','p1458',
+          'p1433','pring','a1','a4','a2','p0886','a3','a0','ak-red','ak-mint','ak-yellow']
+ },
+ grantiro:{
+  title:'Grantiro',sub:'Daisy sweatpants',detail:'100-piece production run',
+  cover:['g0','gt-tape'],
+  photos:['gt-tape','gt-cord','gt-waist','gt-pocket','g0','g1']
+ },
+ farborn:{
+  title:'Farborn',sub:'Sleeveless tops',
+  cover:['fb-back','fb-chest'],
+  photos:['fb-back','fb-chest','fb-front','fb-print']
+ },
  factory:{title:'Factory',sub:'Greater Noida, India',photos:['f5','f6','f4','f2','f1']}
 };
 const $=s=>document.querySelector(s);
@@ -69,16 +102,16 @@ function home(){
  '<div class="below"><a href="#/work" class="ink-link">'+hand('All client work',1.45)+'</a><button class="reset">Reset table</button></div>';
 }
 function work(){
- return '<section class="title"><h1>'+hand('Client work')+'</h1></section><section class="work">'+['alienkind','grantiro'].map((key,i)=>{
+ return '<section class="title"><h1>'+hand('Client work')+'</h1></section><section class="work">'+clientOrder.map(key=>{
   const p=projects[key];
-  return '<a class="project" href="#/work/'+key+'"><div class="caption"><h2>'+p.title+'</h2><span>'+p.sub+'</span></div><div class="cover"><img src="'+src(i?'g0':'a0')+'" alt="'+photoNames[i?'g0':'a0']+'"><img src="'+src(i?'g1':'p1545')+'" alt="'+photoNames[i?'g1':'p1545']+'"></div></a>';
+  return '<a class="project" href="#/work/'+key+'"><div class="caption"><h2>'+p.title+'</h2><span>'+p.sub+'</span></div><div class="cover">'+p.cover.map(k=>'<img src="'+src(k)+'" alt="'+photoNames[k]+'">').join('')+'</div></a>';
  }).join('')+'</section><section class="samples"><h2>'+hand('Samples')+'</h2><div class="samplePhotos">'+projects.samples.photos.map((k,i)=>
   '<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img loading="lazy" style="aspect-ratio:'+sampleSizes[k]+'" src="'+src(k)+'" alt="'+photoNames[k]+'"></button>'
  ).join('')+'</div></section>';
 }
 function gallery(key){
- const p=projects[key], factory=key==='factory', next=key==='grantiro'?'alienkind':'grantiro';
- return '<section class="title">'+(factory?'':'<a class="back" href="#/work">All work</a>')+'<h1>'+hand(p.title)+'</h1><p>'+p.sub+(p.detail?' &nbsp; · &nbsp; '+p.detail:'')+'</p></section><section class="gallery '+key+'">'+p.photos.map((k,i)=>'<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img '+(i>1?'loading="lazy"':'')+' style="aspect-ratio:'+ (k==='pring'?'9/16':k==='p1458'?'1926/2048':k==='a0'?'2/3':k==='f5'?'4/5':k[0]==='g'?'1792/2400':k[0]==='a'?'4/5':'3/4') +'" src="'+src(k)+'" alt="'+photoNames[k]+'"></button>').join('')+'</section><div class="next">'+(factory?'<a href="#/work">Client work</a>':'<a href="#/work">All work</a><a href="#/work/'+next+'">Next project &nbsp;·&nbsp; '+projects[next].title+'</a>')+'</div>';
+ const p=projects[key], factory=key==='factory', next=clientOrder[(clientOrder.indexOf(key)+1)%clientOrder.length];
+ return '<section class="title">'+(factory?'':'<a class="back" href="#/work">All work</a>')+'<h1>'+hand(p.title)+'</h1><p>'+p.sub+(p.detail?' &nbsp; · &nbsp; '+p.detail:'')+'</p></section><section class="gallery '+key+'">'+p.photos.map((k,i)=>'<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img '+(i>1?'loading="lazy"':'')+' style="aspect-ratio:'+ (photoSizes[k]||'3/4') +'" src="'+src(k)+'" alt="'+photoNames[k]+'"></button>').join('')+'</section><div class="next">'+(factory?'<a href="#/work">Client work</a>':'<a href="#/work">All work</a><a href="#/work/'+next+'">Next project &nbsp;·&nbsp; '+projects[next].title+'</a>')+'</div>';
 }
 function about(){
  return '<section class="split"><div class="paper"><h1>'+hand('About us')+'</h1><p>We’re Moist Corp, a clothing manufacturer based in Greater Noida, India.</p><p>We help brands choose fabrics, develop samples and produce garments. We handle cutting, stitching, printing, embroidery and the final checks before packing.</p><a class="ink-link" href="#/contact">'+hand('Get in touch',1.55)+'</a></div><a class="portrait" href="#/factory" aria-label="See the factory"><img src="'+src('f6')+'" alt="'+photoNames.f6+'"><span class="mask"></span></a></section>';
@@ -141,7 +174,7 @@ $('.full').ontouchstart=e=>{swipe=e.touches.length===1?e.touches[0].clientX:null
 $('.full').ontouchend=e=>{if(swipe===null)return;const d=swipe-e.changedTouches[0].clientX;if(Math.abs(d)>48)showImage(current+Math.sign(d));swipe=null};
 function render(){
  const [page,id]=location.hash.slice(2).split('/');
- const key=page==='factory'?'factory':page==='work'&&['alienkind','grantiro'].includes(id)?id:'';
+ const key=page==='factory'?'factory':page==='work'&&clientOrder.includes(id)?id:'';
  const title=projects[key]?.title||nav[page];
  viewer.close();
  document.title=title?title+' — Moist Corp':'Moist Corp — Apparel manufacturing in India';

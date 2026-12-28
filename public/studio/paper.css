@@ -72,7 +72,7 @@ footer div{display:flex;gap:1rem}
 .photo img{max-height:82vh;object-fit:contain}
 .gallery .photo:nth-child(3n+2){width:85%;justify-self:center}
 .gallery.grantiro .photo{width:100%}
-.factory .photo:last-child{grid-column:1/-1;width:47%;justify-self:center}
+.gallery .photo:last-child:nth-child(odd){grid-column:1/-1;width:47%;justify-self:center}
 .next{margin-top:3rem}
 .split{margin:clamp(5rem,10vw,12rem) auto;width:min(70%,1080px);display:grid;grid-template-columns:47% 39%;gap:14%;align-items:center}
 .paper{font-size:1.08rem;line-height:1.55}
@@ -91,6 +91,13 @@ dialog::backdrop{background:white}
 dialog button{padding:.75rem .25rem}
 .full{display:flex;justify-content:center;min-height:0;cursor:zoom-out}
 .full img{width:auto;height:auto;object-fit:contain;max-height:100%;cursor:default;touch-action:pan-y pinch-zoom}
+@media(min-width:1001px){
+ .work{width:min(86%,1410px);grid-template-columns:repeat(3,minmax(0,1fr));column-gap:5%}
+ .work .caption{flex-wrap:wrap;gap:.35rem .65rem}
+}
+@media(min-width:741px) and (max-width:1000px){
+ .work .project:last-child:nth-child(odd){grid-column:1/-1;width:46%;justify-self:center}
+}
 @media(max-width:1000px){
  .intro{width:73%;margin:6.2rem auto 4.6rem}
  header,footer{padding-left:5.6%}
@@ -133,7 +140,7 @@ dialog button{padding:.75rem .25rem}
  .work,.gallery,.split{display:flex;flex-direction:column;gap:3.6rem;width:82%}
  .work{gap:4.6rem}
  .caption{display:flex;font-size:.85rem}
- .gallery .photo,.factory .photo:last-child,.gallery .photo:nth-child(3n+2){width:100%}
+ .gallery .photo,.gallery .photo:last-child:nth-child(odd),.gallery .photo:nth-child(3n+2){width:100%}
  .split{margin:4rem auto}
  .paper{font-size:1rem}
  .portrait,.contact-art{width:79%}
