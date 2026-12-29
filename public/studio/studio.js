@@ -5,6 +5,9 @@ const contacts = {
 const linkTo = key => '<a href="'+contacts[key]+'" '+(key.includes('@')?'':'target="_blank" rel="noopener"')+'>'+key+'</a>';
 const sampleSizes={tshirt:'1919/2400',hoodie:'1280/1230',sweatshirt:'720/960'};
 const photoNames={
+ 'oc-detail':'Raised twill strips just below the front pocket on the Contour Flow Pants',
+ 'oc-front':'Front view of the black Contour Flow Pants with curved strips crossing down both legs',
+ 'oc-back':'Back view showing the curves running from the patch pockets to the hems',
  'ak-swatches':'Red and white fabric swatches beside a pair of tailoring shears',
  'ak-white':'Green and blue screen print on a white Alienkind T-shirt',
  'ak-red':'Folded red T-shirt with a white chest print and black neck label',
@@ -31,14 +34,15 @@ const photoNames={
  a0:'Back of the cobalt blue Alienkind T-shirt', a1:'Blue and silver artwork printed on black', a2:'Green artwork printed on black', a3:'The screen print on cobalt French terry', a4:'A close look at the ink on black fabric',
  g0:'Front of the Grantiro daisy pants', g1:'Embroidered daisies along the side of the pants'
 };
-const src=k=>'/studio/small/'+k+'.webp';
+const src=k=>k.startsWith('oc-')?original(k):'/studio/small/'+k+'.webp';
 const original=k=>'/studio/photos/'+k+(/^f[0-9]+$/.test(k)||k in sampleSizes?'.jpg':'.webp');
 const photoSizes={
+ 'oc-front':'4/5',
  'ak-swatches':'9/16','ak-red':'4/3','ak-mint':'4/3','ak-yellow':'4/3',
  'gt-waist':'4/3','fb-chest':'8/5',pring:'9/16',p1458:'1926/2048',
  a0:'2/3',a1:'4/5',a2:'4/5',a3:'4/5',a4:'4/5',f5:'4/5',g0:'1792/2400',g1:'1792/2400'
 };
-const clientOrder=['alienkind','grantiro','farborn'];
+const clientOrder=['alienkind','grantiro','farborn','octoloom'];
 const projects={
  samples:{title:'Samples',photos:Object.keys(sampleSizes)},
  alienkind:{
@@ -56,6 +60,11 @@ const projects={
   title:'Farborn',sub:'Sleeveless tops',
   cover:['fb-back','fb-chest'],
   photos:['fb-back','fb-chest','fb-front','fb-print']
+ },
+ octoloom:{
+  title:'Octoloom',sub:'Contour Flow Pants',detail:'Garment-dyed cotton twill',
+  cover:['oc-front','oc-detail'],
+  photos:['oc-detail','oc-front','oc-back']
  },
  factory:{title:'Factory',sub:'Greater Noida, India',photos:['f5','f6','f4','f2','f1']}
 };
@@ -94,12 +103,46 @@ function tabletop(){
  return '<a class="piece '+id+'" draggable="false" aria-label="'+label+' – open '+target.split('/').pop()+'" href="#/'+target+'" style="--x:'+x+'%;--y:'+y+'%;--w:'+w+'%;--r:'+r+'deg">'+object(id)+'</a>'
  }).join('');
 }
+// Use a fixed seed so the little variations in the stitches stay put on re-render.
+function labelThread(index){
+ let seed=97+index*43;
+ const vary=()=> (seed=seed*16807%2147483647)/2147483647-.5;
+ let stitches='',holes='';
+ function run(x,y,dx,dy,count){
+  for(let n=0;n<count;n++){
+   const a=x+(dx*n)+vary()*2, b=y+(dy*n)+vary()*2;
+   const k=.66+vary()*.16,c=a+dx*k+vary(),d=b+dy*k+vary();
+   const point=(x,y)=>x.toFixed(1)+' '+y.toFixed(1);
+   stitches+='M'+point(a,b)+'Q'+point((a+c)/2+vary()*1.25,(b+d)/2+vary()*1.25)+' '+point(c,d);
+   holes+='M'+point(a,b)+'h.1M'+point(c,d)+'h.1';
+  }
+ }
+ run(11,10,13,0,17);
+ run(230,12,0,13,9);
+ run(229,129,-13,0,17);
+ run(10,127,0,-13,9);
+ const end=['M11 129q-5 7 -15 5t-14 3','M228 10q6 -6 13 -3','M229 128c13 4 10 13 22 10','M10 10Q6 7 3 8'][index];
+ return '<svg aria-hidden="true" class="threadline" viewBox="0 0 240 140" fill="none" stroke-linecap="round"><path stroke="#65482d" stroke-opacity=".42" stroke-width="2.5" d="'+holes+'"/><path stroke="#c63138" stroke-width="1.35" d="'+stitches+end+'"/></svg>';
+}
+function brandLabels(){
+ return '<section class="brandLabels" aria-labelledby="brandHeading"><h2 id="brandHeading">'+hand('Brands we’ve worked with',1.4,2.6)+'</h2><div class="labelRow">'+clientOrder.map((id,i)=>{
+  const name=projects[id].title;
+  return '<a class="brandTag '+id+'Tag" href="#/work/'+id+'" aria-label="View '+name+' project"><img src="/'+id+'-trust.png" loading="lazy" alt="'+name+'">'+
+    (id==='farborn'?'<span aria-hidden="true">FARBORN</span>':'')+labelThread(i)+'</a>';
+ }).join('')+'</div></section>';
+}
+function contourNotes(){
+ return '<article class="contourNotes"><h2>'+hand('One curve at a time',1.4,2.4)+'</h2>'+
+  '<p>Look just below the front pocket. Each raised line is a separate strip of heavyweight cotton twill.</p>'+
+  '<p>Making the pattern was the hardest part. The curves run side by side, cross at the knee and loop back near the hem. We cut each strip separately and stitched it onto the trousers, following its own path down the leg.</p>'+
+  '<p>Once every strip was in place, we sent the trousers for garment dyeing. A finished pair weighs about 1.2&nbsp;kg.</p></article>';
+}
 function home(){
  return '<section class="intro"><h1 class="note">'+
  ['We make clothes for brands.','From the first sample to the','final stitch, right here in','Greater Noida, India.'].map(t=>hand(t,1.28,2.75)).join('')+
  '</h1><div class="prompt"><a class="ink-link" href="#/work">'+hand('View our work',1.75)+'</a><p>'+hand('Move things around',1.1,2.4)+'</p></div></section>'+
  '<section class="table" aria-label="On the cutting table. Drag objects to move them or select one to explore.">'+tabletop()+'</section>'+
- '<div class="below"><a href="#/work" class="ink-link">'+hand('All client work',1.45)+'</a><button class="reset">Reset table</button></div>';
+ '<div class="below"><a href="#/work" class="ink-link">'+hand('All client work',1.45)+'</a><button class="reset">Reset table</button></div>'+brandLabels();
 }
 function work(){
  return '<section class="title"><h1>'+hand('Client work')+'</h1></section><section class="work">'+clientOrder.map(key=>{
@@ -127,7 +170,7 @@ function alienkindNotes(){
 function gallery(key){
  const notes=key==='alienkind'?alienkindNotes():'';
  const p=projects[key], factory=key==='factory', next=clientOrder[(clientOrder.indexOf(key)+1)%clientOrder.length];
- return '<section class="title'+(notes?' with-notes':'')+'">'+(factory?'':'<a class="back" href="#/work">All work</a>')+'<h1>'+hand(p.title)+'</h1><p>'+p.sub+(p.detail?' &nbsp; · &nbsp; '+p.detail:'')+'</p></section>'+notes+'<section class="gallery '+key+'">'+p.photos.map((k,i)=>'<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img '+(i>1?'loading="lazy"':'')+' style="aspect-ratio:'+ (photoSizes[k]||'3/4') +'" src="'+src(k)+'" alt="'+photoNames[k]+'"></button>').join('')+'</section><div class="next">'+(factory?'<a href="#/work">Client work</a>':'<a href="#/work">All work</a><a href="#/work/'+next+'">Next project &nbsp;·&nbsp; '+projects[next].title+'</a>')+'</div>';
+ return '<section class="title'+(notes?' with-notes':'')+'">'+(factory?'':'<a class="back" href="#/work">All work</a>')+'<h1>'+hand(p.title)+'</h1><p>'+p.sub+(p.detail?' &nbsp; · &nbsp; '+p.detail:'')+'</p></section>'+notes+'<section class="gallery '+key+'">'+p.photos.map((k,i)=>(key==='octoloom'&&i===1?contourNotes():'')+'<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img '+(i>1?'loading="lazy"':'')+' style="aspect-ratio:'+ (photoSizes[k]||'3/4') +'" src="'+src(k)+'" alt="'+photoNames[k]+'"></button>').join('')+'</section><div class="next">'+(factory?'<a href="#/work">Client work</a>':'<a href="#/work">All work</a><a href="#/work/'+next+'">Next project &nbsp;·&nbsp; '+projects[next].title+'</a>')+'</div>';
 }
 function about(){
  return '<section class="split"><div class="paper"><h1>'+hand('About us')+'</h1><p>We’re Moist Corp, a clothing manufacturer based in Greater Noida, India.</p><p>We help brands choose fabrics, develop samples and produce garments. We handle cutting, stitching, printing, embroidery and the final checks before packing.</p><a class="ink-link" href="#/contact">'+hand('Get in touch',1.55)+'</a></div><a class="portrait" href="#/factory" aria-label="See the factory"><img src="'+src('f6')+'" alt="'+photoNames.f6+'"><span class="mask"></span></a></section>';

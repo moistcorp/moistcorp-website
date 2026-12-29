@@ -92,7 +92,7 @@ dialog button{padding:.75rem .25rem}
 .full{display:flex;justify-content:center;min-height:0;cursor:zoom-out}
 .full img{width:auto;height:auto;object-fit:contain;max-height:100%;cursor:default;touch-action:pan-y pinch-zoom}
 @media(min-width:1001px){
- .work{width:min(86%,1410px);grid-template-columns:repeat(3,minmax(0,1fr));column-gap:5%}
+ .work{width:min(76%,1090px);column-gap:10%}
  .work .caption{flex-wrap:wrap;gap:.35rem .65rem}
 }
 @media(min-width:741px) and (max-width:1000px){
@@ -176,4 +176,51 @@ dialog button{padding:.75rem .25rem}
  .runNotes .entries{grid-template-columns:1fr;gap:1.7rem;margin-top:2.5rem}
  .runNotes summary{font-size:.93rem}
  .runNotes .baseline{margin-bottom:1rem}
+}
+
+/* Homepage fabric labels */
+.brandLabels{width:min(81%,1190px);margin:clamp(3.5rem,6.5vw,8rem) auto 1.5rem}
+.brandLabels h2{width:max-content;max-width:100%;margin:0 auto clamp(3.25rem,5.2vw,5.75rem);transform:rotate(-1.25deg);font-size:clamp(1.08rem,1.47vw,1.65rem)}
+.labelRow{display:grid;grid-template-columns:repeat(4,1fr);gap:5.8%}
+.brandTag{
+ --angle:-4deg;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ aspect-ratio:12/7;container-type:inline-size;isolation:isolate;
+ transform:translateY(var(--lift,0%)) rotate(var(--angle));transition:transform .22s ease;
+ box-shadow:0 1px 1px #51422836,1px 3px 5px -2px #35291536;
+ background:linear-gradient(94deg,#e3dfd4 0%,#faf8f1 3%,#f1eee5 5%,#fcfbf6 37%,#f7f5ee 76%,#eae7dd 95%,#faf9f3 97%,#e5e2d7);
+}
+.brandTag::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(1deg,#66574016 0 .6px,#fff8 .95px 1.5px,transparent 1.7px 2.4px),repeating-linear-gradient(89deg,#574b3218 0 .55px,transparent .8px 2px);
+ opacity:.62;mix-blend-mode:multiply;
+}
+.brandTag img{height:63%;width:74%;object-fit:contain;opacity:.92}
+.brandTag .threadline{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.grantiroTag{--angle:2.8deg;--lift:8%}
+.grantiroTag img{height:60%}
+.farbornTag{--angle:-2deg;--lift:-3%}
+.farbornTag img{height:30%}
+.farbornTag span{font:bold 6.2cqw/1 Arial,sans-serif;letter-spacing:.18em;margin:3% 0 0 .18em;color:#151514}
+.octoloomTag{--angle:4.1deg;--lift:5%}
+.octoloomTag img{width:71%}
+@media(hover:hover){.brandTag:hover{transform:translateY(-5%) rotate(0)}}
+@media(max-width:740px){
+ .brandLabels{width:min(79%,450px);margin-top:2.9rem}
+ .brandLabels h2{font-size:clamp(.8rem,3.55vw,1.15rem);margin-bottom:2.75rem}
+ .labelRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 9%}
+ .farbornTag{--angle:3deg;--lift:4%}
+ .octoloomTag{--angle:-3.8deg;--lift:2%}
+}
+@media(prefers-reduced-motion:reduce){.brandTag{transition:none}}
+
+/* Contour Flow Pants */
+.contourNotes{max-width:39ch;font-size:clamp(1rem,1.26vw,1.18rem);line-height:1.55;text-wrap:pretty}
+.contourNotes h2{color:#be232b;transform:rotate(-1.4deg);width:max-content;max-width:100%;margin-bottom:1.4rem}
+.contourNotes p+p{margin-top:1em}
+.gallery.octoloom .photo:first-child{transform:rotate(-2deg)}
+.gallery.octoloom .photo:nth-child(3){width:117%;justify-self:center}
+@media(max-width:740px){
+ .gallery.octoloom{gap:2.5rem}
+ .gallery.octoloom .photo:nth-child(3){width:115%}
+ .contourNotes{margin:auto}
 }
