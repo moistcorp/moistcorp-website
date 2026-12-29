@@ -226,15 +226,6 @@ dialog button{padding:.75rem .25rem}
 .passArt{display:block;overflow:visible;width:100%;filter:drop-shadow(1px 3px 2px #39200438)}
 .contactPass{position:absolute;bottom:-5%;left:-2%;width:78%;transform:rotate(-17deg);transition:transform .25s}
 .contactPass:hover{transform:rotate(-13deg)}
-.gallery.factory .photo:nth-child(-n+2){width:100%;position:relative;background:#faf9f3;padding:3.2% 3.2% 4.2%;box-shadow:0 0 1px #0005,1px 3px 6px #211f1a22;transform:rotate(-2.4deg)}
-.gallery.factory .photo:nth-child(2){transform:rotate(2deg) translateY(3%)}
-.gallery.factory .photo:nth-child(-n+2) img{max-height:none}
-.gallery.factory .lettering{font-size:clamp(.88rem,1.24vw,1.15rem);margin:5% auto 0;transform:rotate(-1deg)}
-.gallery.factory .photo:nth-child(2) .lettering{transform:rotate(.7deg)}
-.gallery.factory .mask{height:8%;top:-3%;left:32%;width:36%}
-.gallery.factory .photo:nth-child(2) .mask{transform:rotate(5deg)}
 @media(max-width:740px){
- .gallery.factory .photo:nth-child(-n+2){width:94%}
- .gallery.factory .photo:nth-child(2){transform:rotate(2deg)}
  .contactPass{left:14%;width:83%}
 }

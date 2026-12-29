@@ -30,13 +30,18 @@ const photoNames={
  pring:'Yellow and silver rings on a finished black T-shirt',
  p0886:'Cobalt blue T-shirt with white chest graphics on the workbench',
  tshirt:'Washed teal T-shirt hanging from the screen racks', hoodie:'Sand-coloured utility hoodie with patch pockets', sweatshirt:'Olive crewneck sweatshirt on a wooden hanger',
- f1:'Glass-fronted entrance to the Q5 factory in Noida', f2:'Alienkind T-shirt panels on the table', f4:'Yellow graphic T-shirt draped across a rail', f5:'Garment panels on long printing tables', f6:'Screen printing press inside Q5 in Noida',
+ 'screens-outside':'Rows of mesh printing screens outside the workshop',
+ 'screen-racks':'Screen printing frames stored beneath a ventilation duct',
+ 'print-frames':'Skull artwork on a mesh screen in the frame rack',
+ sewing:'A machinist stitching a blue Octoloom garment',
+ f1:'Glass-fronted factory entrance in Noida', f2:'Alienkind T-shirt panels on the table', f4:'Yellow graphic T-shirt draped across a rail', f5:'Garment panels on long printing tables', f6:'Screen printing press on the factory floor',
  a0:'Back of the cobalt blue Alienkind T-shirt', a1:'Blue and silver artwork printed on black', a2:'Green artwork printed on black', a3:'The screen print on cobalt French terry', a4:'A close look at the ink on black fabric',
  g0:'Front of the Grantiro daisy pants', g1:'Embroidered daisies along the side of the pants'
 };
 const src=k=>k.startsWith('oc-')?original(k):'/studio/small/'+k+'.webp';
 const original=k=>'/studio/photos/'+k+(/^f[0-9]+$/.test(k)||k in sampleSizes?'.jpg':'.webp');
 const photoSizes={
+ 'screens-outside':'9/16','screen-racks':'9/16','print-frames':'9/16',sewing:'1/1',
  'oc-front':'4/5',
  'ak-swatches':'9/16','ak-red':'4/3','ak-mint':'4/3','ak-yellow':'4/3',
  'gt-waist':'4/3','fb-chest':'8/5',pring:'9/16',p1458:'1926/2048',
@@ -66,7 +71,7 @@ const projects={
   cover:['oc-front','oc-detail'],
   photos:['oc-detail','oc-front','oc-back']
  },
- factory:{title:'Our factories',sub:'Q5, K320 and E121 &nbsp; · &nbsp; Noida, India',photos:['f1','f6','f5','f4','f2']}
+ factory:{title:'Our factories',sub:'Q5, K320 and E121 &nbsp; · &nbsp; Noida, India',photos:['f1','f6','screens-outside','screen-racks','print-frames','f5','f2','f4','sewing']}
 };
 const $=s=>document.querySelector(s);
 const nav={work:'Work',factory:'Factories',about:'About',contact:'Contact'};
@@ -206,11 +211,10 @@ function alienkindNotes(){
   '<details><summary><span class="ink-link">'+hand('Production notes',1.45)+'</span></summary>'+
   '<div class="entries">'+notes.map(([heading,copy])=>'<section><h2>'+hand(heading,1.4,2.4)+'</h2><p>'+copy+'</p></section>').join('')+'</div></details></article>';
 }
-const unitCaptions={f1:'Q5 - The entrance',f6:'Q5 - Screen printing'};
 function gallery(key){
  const notes=key==='alienkind'?alienkindNotes():'';
  const p=projects[key], factory=key==='factory', next=clientOrder[(clientOrder.indexOf(key)+1)%clientOrder.length];
- return '<section class="title'+(notes?' with-notes':'')+'">'+(factory?'':'<a class="back" href="#/work">All work</a>')+'<h1>'+hand(p.title)+'</h1><p>'+p.sub+(p.detail?' &nbsp; · &nbsp; '+p.detail:'')+'</p></section>'+notes+'<section class="gallery '+key+'">'+p.photos.map((k,i)=>(key==='octoloom'&&i===1?contourNotes():'')+'<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img '+(i>1?'loading="lazy"':'')+' style="aspect-ratio:'+ (photoSizes[k]||'3/4') +'" src="'+src(k)+'" alt="'+photoNames[k]+'">'+(factory&&unitCaptions[k]?'<span class="mask"></span>'+hand(unitCaptions[k],1.4,2.5):'')+'</button>').join('')+'</section><div class="next">'+(factory?'<a href="#/work">Client work</a>':'<a href="#/work">All work</a><a href="#/work/'+next+'">Next project &nbsp;·&nbsp; '+projects[next].title+'</a>')+'</div>';
+ return '<section class="title'+(notes?' with-notes':'')+'">'+(factory?'':'<a class="back" href="#/work">All work</a>')+'<h1>'+hand(p.title)+'</h1><p>'+p.sub+(p.detail?' &nbsp; · &nbsp; '+p.detail:'')+'</p></section>'+notes+'<section class="gallery '+key+'">'+p.photos.map((k,i)=>(key==='octoloom'&&i===1?contourNotes():'')+'<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img '+(i>1?'loading="lazy"':'')+' style="aspect-ratio:'+ (photoSizes[k]||'3/4') +'" src="'+src(k)+'" alt="'+photoNames[k]+'"></button>').join('')+'</section><div class="next">'+(factory?'<a href="#/work">Client work</a>':'<a href="#/work">All work</a><a href="#/work/'+next+'">Next project &nbsp;·&nbsp; '+projects[next].title+'</a>')+'</div>';
 }
 function about(){
  return '<section class="split"><div class="paper"><h1>'+hand('About us')+'</h1><p>We’re Moist Corp. We make clothes in three factories in Noida, India. We call them Q5, K320 and E121.</p><p>We help brands choose fabrics, develop samples and produce garments. We handle cutting, stitching, printing, embroidery and the final checks before packing.</p><a class="ink-link" href="#/contact">'+hand('Get in touch',1.55)+'</a></div><a class="portrait" href="#/factory" aria-label="See our factories"><img src="'+src('f6')+'" alt="'+photoNames.f6+'"><span class="mask"></span></a></section>';
@@ -260,7 +264,7 @@ function showImage(index){
  let id=album.photos[current];
  $('#fullPhoto').src=src(id);
  const big=new Image();big.onload=()=>{if(viewer.open && album.photos[current]===id)$('#fullPhoto').src=big.src};big.src=original(id);$('#fullPhoto').alt=photoNames[id];
- $('#series').textContent=unitCaptions[id]||album.title;
+ $('#series').textContent=album.title;
  $('#progress').textContent=(current+1)+' / '+album.photos.length;
 }
 $('#prevPhoto').onclick=()=>showImage(current-1);
