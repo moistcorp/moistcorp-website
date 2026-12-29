@@ -158,3 +158,22 @@ dialog button{padding:.75rem .25rem}
  .samples h2{margin-bottom:3rem;font-size:1.28rem}
  .samplePhotos{grid-template-columns:100%;gap:3rem}
 }
+
+/* Alienkind production notes */
+.title.with-notes{margin-bottom:1.45rem}
+.runNotes{width:min(81%,980px);margin:0 auto clamp(3.4rem,6vw,5rem);text-align:center;text-wrap:pretty}
+.runNotes .outcome{font-size:clamp(1.12rem,1.5vw,1.42rem);line-height:1.42;text-wrap:balance}
+.runNotes .baseline{font-size:.95rem;max-width:62ch;margin:.85rem auto 1.8rem;line-height:1.5;text-wrap:balance}
+.runNotes summary{display:inline-flex;gap:1rem;align-items:center;cursor:pointer;list-style:none;transform:rotate(-1deg);padding:.65rem .35rem;min-height:44px}
+.runNotes summary::-webkit-details-marker{display:none}
+.runNotes summary:after{content:'+';font-size:1.5rem;color:var(--red);line-height:1}
+.runNotes details[open] summary:after{content:'−'}
+.runNotes summary:hover{color:var(--red)}
+.runNotes summary:focus-visible{outline:2px dashed var(--red);outline-offset:.4rem}
+.runNotes .entries{display:grid;grid-template-columns:repeat(2,1fr);gap:2.45rem 8%;margin:3.4rem auto 0;text-align:left;line-height:1.56}
+.runNotes h2{width:max-content;max-width:100%;font-size:clamp(.9rem,1.2vw,1.12rem);color:#be232b;margin-bottom:.8rem;transform:rotate(-1deg)}
+@media(max-width:740px){
+ .runNotes .entries{grid-template-columns:1fr;gap:1.7rem;margin-top:2.5rem}
+ .runNotes summary{font-size:.93rem}
+ .runNotes .baseline{margin-bottom:1rem}
+}

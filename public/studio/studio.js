@@ -42,7 +42,7 @@ const clientOrder=['alienkind','grantiro','farborn'];
 const projects={
  samples:{title:'Samples',photos:Object.keys(sampleSizes)},
  alienkind:{
-  title:'Alienkind',sub:'Screen-printed T-shirts',detail:'260 GSM cotton French terry',
+  title:'Alienkind',sub:'Screen-printed T-shirts',detail:'6 designs · 4&nbsp;colours · 260&nbsp;GSM French terry · 100%&nbsp;cotton',
   cover:['a0','ak-white'],
   photos:['p1545','ak-white','ak-swatches','p0932','p1313','p1510','f2','p1458',
           'p1433','pring','a1','a4','a2','p0886','a3','a0','ak-red','ak-mint','ak-yellow']
@@ -109,9 +109,25 @@ function work(){
   '<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img loading="lazy" style="aspect-ratio:'+sampleSizes[k]+'" src="'+src(k)+'" alt="'+photoNames[k]+'"></button>'
  ).join('')+'</div></section>';
 }
+function alienkindNotes(){
+ const notes=[
+  ['The first samples','Alienkind was getting ready to launch its first streetwear collection. Over nearly three months, we made around seven to ten samples. We helped the team choose fabric and settle on the fit and sizing, then revised the artwork and stitching.'],
+  ['A week lost','Alienkind had approved the lab dips, the small dyed swatches used to check colour. Then the mill shut down after we placed the order. We lost roughly a week. We already had two other mills lined up, so we moved the order to the second mill and secured a priority dyeing slot.'],
+  ['Black, twice','The four shades were Jet Black, Stalactite, Red and Blue. The first black lacked depth. Choosing a shade from a small swatch can be tricky on a first collection. We had the fabric dyed again at our expense. All four colours arrived within 20 days. We usually allow a month and a week for fabric.'],
+  ['The shoot was booked','We made the pre-production (PP) samples in 72 hours and sent them to Alienkind’s Bengaluru headquarters. We usually allow 10 days to make them. A courier delay meant the samples arrived on the day of the shoot. The team moved the shoot back one day. The models wore those very samples.'],
+  ['The clock starts','Once Alienkind approved the PP samples, we started production while the team was still finalising the neck labels. Our suppliers got us the labels in 48 hours. We’d normally allow at least seven working days.'],
+  ['The last shipment','We started shipping within seven days of approval and sent the last pieces out by day 14. We replaced pieces that failed our quality checks and helped with SKU barcode labelling. Alienkind accepted the full shipment.']
+ ];
+ return '<article class="runNotes" aria-label="Alienkind production notes">'+
+  '<p class="outcome">We shipped over 2,000 T-shirts within 14 days of pre-production sample approval.</p>'+
+  '<p class="baseline">For a run this size, we usually plan for 25 days of production, depending on capacity. Outsourced screen printing alone can take at least 10 days.</p>'+
+  '<details><summary><span class="ink-link">'+hand('Production notes',1.45)+'</span></summary>'+
+  '<div class="entries">'+notes.map(([heading,copy])=>'<section><h2>'+hand(heading,1.4,2.4)+'</h2><p>'+copy+'</p></section>').join('')+'</div></details></article>';
+}
 function gallery(key){
+ const notes=key==='alienkind'?alienkindNotes():'';
  const p=projects[key], factory=key==='factory', next=clientOrder[(clientOrder.indexOf(key)+1)%clientOrder.length];
- return '<section class="title">'+(factory?'':'<a class="back" href="#/work">All work</a>')+'<h1>'+hand(p.title)+'</h1><p>'+p.sub+(p.detail?' &nbsp; · &nbsp; '+p.detail:'')+'</p></section><section class="gallery '+key+'">'+p.photos.map((k,i)=>'<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img '+(i>1?'loading="lazy"':'')+' style="aspect-ratio:'+ (photoSizes[k]||'3/4') +'" src="'+src(k)+'" alt="'+photoNames[k]+'"></button>').join('')+'</section><div class="next">'+(factory?'<a href="#/work">Client work</a>':'<a href="#/work">All work</a><a href="#/work/'+next+'">Next project &nbsp;·&nbsp; '+projects[next].title+'</a>')+'</div>';
+ return '<section class="title'+(notes?' with-notes':'')+'">'+(factory?'':'<a class="back" href="#/work">All work</a>')+'<h1>'+hand(p.title)+'</h1><p>'+p.sub+(p.detail?' &nbsp; · &nbsp; '+p.detail:'')+'</p></section>'+notes+'<section class="gallery '+key+'">'+p.photos.map((k,i)=>'<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img '+(i>1?'loading="lazy"':'')+' style="aspect-ratio:'+ (photoSizes[k]||'3/4') +'" src="'+src(k)+'" alt="'+photoNames[k]+'"></button>').join('')+'</section><div class="next">'+(factory?'<a href="#/work">Client work</a>':'<a href="#/work">All work</a><a href="#/work/'+next+'">Next project &nbsp;·&nbsp; '+projects[next].title+'</a>')+'</div>';
 }
 function about(){
  return '<section class="split"><div class="paper"><h1>'+hand('About us')+'</h1><p>We’re Moist Corp, a clothing manufacturer based in Greater Noida, India.</p><p>We help brands choose fabrics, develop samples and produce garments. We handle cutting, stitching, printing, embroidery and the final checks before packing.</p><a class="ink-link" href="#/contact">'+hand('Get in touch',1.55)+'</a></div><a class="portrait" href="#/factory" aria-label="See the factory"><img src="'+src('f6')+'" alt="'+photoNames.f6+'"><span class="mask"></span></a></section>';
