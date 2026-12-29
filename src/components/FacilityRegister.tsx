@@ -6,7 +6,7 @@ import { facilities } from "@/lib/facilities";
 export function FacilityRegister({ detailed = false }: { detailed?: boolean }) {
   return <section className="section facility-register">
     <div className="container">
-      <SectionHeader title={<>TWO FACILITIES.<br />ONE OPERATING MODEL.</>}
+      <SectionHeader title={<>THREE FACTORIES.<br />NOIDA, INDIA.</>}
         copy="Our manufacturing network connects apparel development, production and delivery through one coordinated team." />
       <div className="facility-register-grid">
         {facilities.map(({ name, code, anchor }) => <article key={code} id={detailed ? anchor : undefined} className="facility-record">

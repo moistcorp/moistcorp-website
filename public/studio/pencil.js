@@ -1,5 +1,6 @@
 // One-stroke capitals. Rotate, shift and vary the pressure for each impression.
 const alphabet = {
+ '5':[10,'M9 .4Q6 .6 1 .5L.6 6.9C9 3 12 11 7.5 14Q4 16.4 .2 14'],
  A:[12,'M.5 15 Q3 7 6 .4 L11.8 15M2.8 9.2 L9.3 9'],
  B:[11,'M1 15 L.7 .5 C13 -1 12 6 1 7 Q12 5 11 11 Q10 15 1 15'],
  C:[12,'M11 2 C5 -3 .4 3 .7 9 S8 17 12 12'],

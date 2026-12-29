@@ -30,7 +30,7 @@ const photoNames={
  pring:'Yellow and silver rings on a finished black T-shirt',
  p0886:'Cobalt blue T-shirt with white chest graphics on the workbench',
  tshirt:'Washed teal T-shirt hanging from the screen racks', hoodie:'Sand-coloured utility hoodie with patch pockets', sweatshirt:'Olive crewneck sweatshirt on a wooden hanger',
- f1:'Exterior of the Greater Noida facility', f2:'Alienkind T-shirt panels on the table', f4:'Yellow graphic T-shirt draped across a rail', f5:'Garment panels on long printing tables', f6:'Screen printing equipment on the factory floor',
+ f1:'Glass-fronted entrance to the Q5 factory in Noida', f2:'Alienkind T-shirt panels on the table', f4:'Yellow graphic T-shirt draped across a rail', f5:'Garment panels on long printing tables', f6:'Screen printing press inside Q5 in Noida',
  a0:'Back of the cobalt blue Alienkind T-shirt', a1:'Blue and silver artwork printed on black', a2:'Green artwork printed on black', a3:'The screen print on cobalt French terry', a4:'A close look at the ink on black fabric',
  g0:'Front of the Grantiro daisy pants', g1:'Embroidered daisies along the side of the pants'
 };
@@ -66,10 +66,10 @@ const projects={
   cover:['oc-front','oc-detail'],
   photos:['oc-detail','oc-front','oc-back']
  },
- factory:{title:'Factory',sub:'Greater Noida, India',photos:['f5','f6','f4','f2','f1']}
+ factory:{title:'Our factories',sub:'Q5, K320 and E121 &nbsp; · &nbsp; Noida, India',photos:['f1','f6','f5','f4','f2']}
 };
 const $=s=>document.querySelector(s);
-const nav={work:'Work',factory:'Factory',about:'About',contact:'Contact'};
+const nav={work:'Work',factory:'Factories',about:'About',contact:'Contact'};
 const hand=handwriting;
 document.body.insertAdjacentHTML('afterbegin',stitches());
 $('header').innerHTML='<a class="name" href="#/" aria-label="Moist Corp home">'+hand('Moist Corp',1.33,4)+'</a><div class="social">'+linkTo('Instagram')+linkTo('LinkedIn')+'</div><nav aria-label="Main">'+Object.entries(nav).map(([id,text])=>'<a href="#/'+id+'">'+text+'</a>').join('')+'</nav>';
@@ -83,13 +83,52 @@ const items=[
  ['a0',43,0,18,12,'work/alienkind'],
  ['thread',22,0,14,-12,'factory'],
  ['g0',72,25,17,11,'work/grantiro'],
- ['label',35,23,23,-8,'work'],
+ ['pass',35,23,23,-9,'factory'],
  ['tape',11,25,19,9,'about'],
  ['scissors',79,13,19,-12,'work'],
  ['p0932',51,31,19,7,'work/alienkind']
 ];
-const cells={swatch:[0,0,'Blue fabric swatch'],pattern:[2,1,'Pattern for a T-shirt'],thread:[0,1,'Red thread'],label:[1,0,'Moist Corp woven label'],tape:[1,1,'Measuring tape'],scissors:[2,0,'Tailoring scissors']};
+const cells={swatch:[0,0,'Blue fabric swatch'],pattern:[2,1,'Pattern for a T-shirt'],thread:[0,1,'Red thread'],tape:[1,1,'Measuring tape'],scissors:[2,0,'Tailoring scissors']};
+// A punched swing ticket. The red loop hangs outside the card's drag area.
+function factoryPass(){
+ return `<svg class="passArt" viewBox="0 0 350 152" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="stock" x2="1" y2=".45">
+   <stop stop-color="#d9b778"/><stop offset=".12" stop-color="#f7dfa7"/><stop offset=".72" stop-color="#f0d69c"/><stop offset="1" stop-color="#eaca89"/>
+  </linearGradient>
+  <radialGradient id="ring" cx=".41" cy=".34" r=".66"><stop stop-color="#e9b759"/><stop offset=".43" stop-color="#ecc772"/><stop offset=".68" stop-color="#795023"/><stop offset=".78" stop-color="#e6ba69"/><stop offset=".94" stop-color="#c79342"/><stop offset="1" stop-color="#714020"/></radialGradient>
+  <filter id="fibres"><feTurbulence type="fractalNoise" baseFrequency=".52" numOctaves="3" stitchTiles="stitch"/></filter>
+  <path id="ticket" fill-rule="evenodd" d="M34 1L348 0 349 150 35 151 1 118 0 34Z M40 76a7 7 0 1 0-14 0 7 7 0 1 0 14 0"/>
+  <clipPath id="ticketEdge"><use href="#ticket" clip-rule="evenodd"/></clipPath>
+  <path id="cord" d="M33 76C-13 90-46 82-88 53C-136 20-101-24-66 10S-31 65 34 78"/>
+ </defs>
+ <use href="#ticket" fill="url(#stock)" stroke="#b79458" stroke-width=".85"/>
+ <circle cx="33" cy="76" r="17" fill="#925623" opacity=".6"/>
+ <circle cx="33" cy="76" r="10.5" fill="url(#ring)"/><circle cx="33" cy="76" r="6.6" fill="#422518"/>
+ <path d="M58 12v128" stroke="#8b5c37" stroke-dasharray="4 4" stroke-width="1.2"/>
+ <g transform="translate(72 0) rotate(-.2 130 75)" fill="#272018">
+  <text x="1" y="33" font-family="Courier New,monospace" font-weight="bold" font-size="18" letter-spacing="1.8" textLength="257" lengthAdjust="spacingAndGlyphs">MOIST CORP  /  NOIDA</text>
+  <path d="M0 45H259M0 104H259" stroke="#413224" stroke-width="1.6"/>
+  <text x="-1" y="91" font-family="Arial, sans-serif" font-weight="900" font-size="46" stroke="#272018" stroke-width="1.3" textLength="259" lengthAdjust="spacingAndGlyphs">FACTORY PASS</text>
+  <text x="1" y="134" font-weight="bold" font-family="Courier New,monospace" font-size="23" textLength="208" lengthAdjust="spacingAndGlyphs">Q5 · K320 · E121</text>
+  <g transform="translate(244 123) rotate(11)" stroke="#b9271b" stroke-width="2.4" fill="none">
+   <path d="M-19 1C-19-25 17-25 18-2S-18 24-19 0Z" />
+   <path fill="#b9271b" stroke-width=".5" d="M1-14Q-15 2-6 9C2 15 14 6 6-5Z"/>
+   <path stroke="#f6dca2" stroke-linecap="round" d="M-4 4q-2-2 2-8"/>
+  </g>
+ </g>
+ <g clip-path="url(#ticketEdge)" style="mix-blend-mode:multiply"><rect width="350" height="152" opacity=".42" filter="url(#fibres)"/></g>
+ <g fill="none" stroke-linecap="round">
+  <use href="#cord" stroke="#76100d" stroke-width="4.2"/>
+  <use href="#cord" stroke="#d62620" stroke-width="3.2"/>
+  <use href="#cord" stroke="#ff8c7e" stroke-width="1.1" stroke-dasharray=".7 3"/>
+  <path d="M14 72q-6 6-2 10M10 71q-6 5-2 11M6 70q-6 5-2 12" stroke="#a90f16" stroke-width="4"/>
+  <path d="M13 72l-2 8M9 72l-2 8M5 71l-2 8" stroke="#f55140" stroke-width="1.7"/>
+ </g></svg>`;
+}
+
 function object(id){
+ if(id==='pass')return factoryPass();
  if(id==='tones')return '<span class="shades" aria-hidden="true">'+['#07532a','#078541','#15a44e','#55b66c','#86d396','#b2e6b5','#d4eed2'].map((c,i)=>'<i style="background:'+c+'"><small>G–0'+(i+1)+'</small></i>').join('')+'<b>GREEN</b></span>';
  if(cells[id]){
    const [x,y]=cells[id];
@@ -99,7 +138,7 @@ function object(id){
 }
 function tabletop(){
  return items.map(([id,x,y,w,r,target])=>{
- let label=cells[id]?.[2]||photoNames[id]||'Colour card';
+ let label=id==='pass'?'Moist Corp factory pass for Q5, K320 and E121':cells[id]?.[2]||photoNames[id]||'Colour card';
  return '<a class="piece '+id+'" draggable="false" aria-label="'+label+' – open '+target.split('/').pop()+'" href="#/'+target+'" style="--x:'+x+'%;--y:'+y+'%;--w:'+w+'%;--r:'+r+'deg">'+object(id)+'</a>'
  }).join('');
 }
@@ -139,7 +178,7 @@ function contourNotes(){
 }
 function home(){
  return '<section class="intro"><h1 class="note">'+
- ['We make clothes for brands.','From the first sample to the','final stitch, right here in','Greater Noida, India.'].map(t=>hand(t,1.28,2.75)).join('')+
+ ['We make clothes for brands.','From the first sample to the','final stitch, right here in','Noida, India.'].map(t=>hand(t,1.28,2.75)).join('')+
  '</h1><div class="prompt"><a class="ink-link" href="#/work">'+hand('View our work',1.75)+'</a><p>'+hand('Move things around',1.1,2.4)+'</p></div></section>'+
  '<section class="table" aria-label="On the cutting table. Drag objects to move them or select one to explore.">'+tabletop()+'</section>'+
  '<div class="below"><a href="#/work" class="ink-link">'+hand('All client work',1.45)+'</a><button class="reset">Reset table</button></div>'+brandLabels();
@@ -167,16 +206,17 @@ function alienkindNotes(){
   '<details><summary><span class="ink-link">'+hand('Production notes',1.45)+'</span></summary>'+
   '<div class="entries">'+notes.map(([heading,copy])=>'<section><h2>'+hand(heading,1.4,2.4)+'</h2><p>'+copy+'</p></section>').join('')+'</div></details></article>';
 }
+const unitCaptions={f1:'Q5 - The entrance',f6:'Q5 - Screen printing'};
 function gallery(key){
  const notes=key==='alienkind'?alienkindNotes():'';
  const p=projects[key], factory=key==='factory', next=clientOrder[(clientOrder.indexOf(key)+1)%clientOrder.length];
- return '<section class="title'+(notes?' with-notes':'')+'">'+(factory?'':'<a class="back" href="#/work">All work</a>')+'<h1>'+hand(p.title)+'</h1><p>'+p.sub+(p.detail?' &nbsp; · &nbsp; '+p.detail:'')+'</p></section>'+notes+'<section class="gallery '+key+'">'+p.photos.map((k,i)=>(key==='octoloom'&&i===1?contourNotes():'')+'<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img '+(i>1?'loading="lazy"':'')+' style="aspect-ratio:'+ (photoSizes[k]||'3/4') +'" src="'+src(k)+'" alt="'+photoNames[k]+'"></button>').join('')+'</section><div class="next">'+(factory?'<a href="#/work">Client work</a>':'<a href="#/work">All work</a><a href="#/work/'+next+'">Next project &nbsp;·&nbsp; '+projects[next].title+'</a>')+'</div>';
+ return '<section class="title'+(notes?' with-notes':'')+'">'+(factory?'':'<a class="back" href="#/work">All work</a>')+'<h1>'+hand(p.title)+'</h1><p>'+p.sub+(p.detail?' &nbsp; · &nbsp; '+p.detail:'')+'</p></section>'+notes+'<section class="gallery '+key+'">'+p.photos.map((k,i)=>(key==='octoloom'&&i===1?contourNotes():'')+'<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img '+(i>1?'loading="lazy"':'')+' style="aspect-ratio:'+ (photoSizes[k]||'3/4') +'" src="'+src(k)+'" alt="'+photoNames[k]+'">'+(factory&&unitCaptions[k]?'<span class="mask"></span>'+hand(unitCaptions[k],1.4,2.5):'')+'</button>').join('')+'</section><div class="next">'+(factory?'<a href="#/work">Client work</a>':'<a href="#/work">All work</a><a href="#/work/'+next+'">Next project &nbsp;·&nbsp; '+projects[next].title+'</a>')+'</div>';
 }
 function about(){
- return '<section class="split"><div class="paper"><h1>'+hand('About us')+'</h1><p>We’re Moist Corp, a clothing manufacturer based in Greater Noida, India.</p><p>We help brands choose fabrics, develop samples and produce garments. We handle cutting, stitching, printing, embroidery and the final checks before packing.</p><a class="ink-link" href="#/contact">'+hand('Get in touch',1.55)+'</a></div><a class="portrait" href="#/factory" aria-label="See the factory"><img src="'+src('f6')+'" alt="'+photoNames.f6+'"><span class="mask"></span></a></section>';
+ return '<section class="split"><div class="paper"><h1>'+hand('About us')+'</h1><p>We’re Moist Corp. We make clothes in three factories in Noida, India. We call them Q5, K320 and E121.</p><p>We help brands choose fabrics, develop samples and produce garments. We handle cutting, stitching, printing, embroidery and the final checks before packing.</p><a class="ink-link" href="#/contact">'+hand('Get in touch',1.55)+'</a></div><a class="portrait" href="#/factory" aria-label="See our factories"><img src="'+src('f6')+'" alt="'+photoNames.f6+'"><span class="mask"></span></a></section>';
 }
 function contact(){
- return '<section class="split contact"><div class="paper"><h1>'+hand('Get in touch')+'</h1><p>Send us a sketch, a reference photo or a sample you’d like to make.</p><div class="address">'+linkTo('info@moistcorp.com')+linkTo('WhatsApp')+linkTo('Instagram')+'</div><p>Greater Noida, Uttar Pradesh, India</p></div><div class="contact-art">'+object('pattern')+object('label')+'</div></section>';
+ return '<section class="split contact"><div class="paper"><h1>'+hand('Get in touch')+'</h1><p>Send us a sketch, a reference photo or a sample you’d like to make.</p><div class="address">'+linkTo('info@moistcorp.com')+linkTo('WhatsApp')+linkTo('Instagram')+'</div><p>Noida, Uttar Pradesh, India</p></div><div class="contact-art">'+object('pattern')+'<a class="contactPass" href="#/factory" aria-label="View our factories">'+factoryPass()+'</a>'+'</div></section>';
 }
 function dragSetup(){
  const table=$('.table');
@@ -220,7 +260,7 @@ function showImage(index){
  let id=album.photos[current];
  $('#fullPhoto').src=src(id);
  const big=new Image();big.onload=()=>{if(viewer.open && album.photos[current]===id)$('#fullPhoto').src=big.src};big.src=original(id);$('#fullPhoto').alt=photoNames[id];
- $('#series').textContent=album.title;
+ $('#series').textContent=unitCaptions[id]||album.title;
  $('#progress').textContent=(current+1)+' / '+album.photos.length;
 }
 $('#prevPhoto').onclick=()=>showImage(current-1);
