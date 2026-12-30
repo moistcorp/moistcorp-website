@@ -27,3 +27,4 @@
   .production-facts dd { font-size:16px; }
 }
 .feed-link { display:inline-block; padding-block:20px; color:var(--cobalt); text-decoration:underline; }
+.supplier-guide { row-gap:clamp(32px,5vw,72px); border-top:1px solid var(--line); }

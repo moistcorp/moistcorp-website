@@ -76,6 +76,15 @@ const projects={
 const $=s=>document.querySelector(s);
 const nav={work:'Work',factory:'Factories',about:'About',contact:'Contact'};
 const hand=handwriting;
+const homeTitle=document.title;
+// Use the same anonymous referral categories and privacy choices as the catalogue.
+if (location.pathname==='/' && navigator.doNotTrack!=='1' && !navigator.globalPrivacyControl && navigator.sendBeacon) {
+ const host=document.referrer ? new URL(document.referrer).hostname : '';
+ const domains={'chatgpt.com':'chatgpt','chat.openai.com':'chatgpt','perplexity.ai':'perplexity','claude.ai':'claude','gemini.google.com':'gemini','bing.com':'bing','google.com':'google','google.co.in':'google','google.co.uk':'google'};
+ const match=Object.keys(domains).find(d=>host===d||host.endsWith('.'+d));
+ const source=match?domains[match]:host?'other':'direct';
+ navigator.sendBeacon('/api/metrics',JSON.stringify({event:'view',path:'/',source}));
+}
 document.body.insertAdjacentHTML('afterbegin',stitches());
 $('header').innerHTML='<a class="name" href="#/" aria-label="Moist Corp home">'+hand('Moist Corp',1.33,4)+'</a><div class="social">'+linkTo('Instagram')+linkTo('LinkedIn')+'</div><nav aria-label="Main">'+Object.entries(nav).map(([id,text])=>'<a href="#/'+id+'">'+text+'</a>').join('')+'</nav>';
 $('footer').innerHTML='<a href="#/">Moist Corp</a><div>'+linkTo('Instagram')+' '+linkTo('LinkedIn')+'</div>'+linkTo('info@moistcorp.com');
@@ -139,7 +148,7 @@ function object(id){
    const [x,y]=cells[id];
    return '<span aria-hidden="true" class="cut" style="background-position:'+x*50+'% '+y*100+'%"></span>';
  }
- return '<img draggable="false" alt="" src="'+src(id)+'">'+(id==='a0'?'<span class="mask"></span>':'');
+ return '<img draggable="false" alt="'+photoNames[id]+'" src="'+src(id)+'">'+(id==='a0'?'<span class="mask"></span>':'');
 }
 function tabletop(){
  return items.map(([id,x,y,w,r,target])=>{
@@ -214,7 +223,7 @@ function alienkindNotes(){
 function gallery(key){
  const notes=key==='alienkind'?alienkindNotes():'';
  const p=projects[key], factory=key==='factory', next=clientOrder[(clientOrder.indexOf(key)+1)%clientOrder.length];
- return '<section class="title'+(notes?' with-notes':'')+'">'+(factory?'':'<a class="back" href="#/work">All work</a>')+'<h1>'+hand(p.title)+'</h1><p>'+p.sub+(p.detail?' &nbsp; · &nbsp; '+p.detail:'')+'</p></section>'+notes+'<section class="gallery '+key+'">'+p.photos.map((k,i)=>(key==='octoloom'&&i===1?contourNotes():'')+'<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img '+(i>1?'loading="lazy"':'')+' style="aspect-ratio:'+ (photoSizes[k]||'3/4') +'" src="'+src(k)+'" alt="'+photoNames[k]+'"></button>').join('')+'</section><div class="next">'+(factory?'<a href="#/work">Client work</a>':'<a href="#/work">All work</a><a href="#/work/'+next+'">Next project &nbsp;·&nbsp; '+projects[next].title+'</a>')+'</div>';
+ return '<section class="title'+(notes?' with-notes':'')+'">'+(factory?'':'<a class="back" href="#/work">All work</a>')+'<h1>'+hand(p.title)+'</h1><p>'+p.sub+(p.detail?' &nbsp; · &nbsp; '+p.detail:'')+'</p></section>'+notes+'<section class="gallery '+key+'">'+p.photos.map((k,i)=>(key==='octoloom'&&i===1?contourNotes():'')+'<button class="photo" data-index="'+i+'" aria-label="Enlarge photo – '+photoNames[k]+'"><img '+(i>1?'loading="lazy"':'')+' style="aspect-ratio:'+ (photoSizes[k]||'3/4') +'" src="'+src(k)+'" alt="'+photoNames[k]+'"></button>').join('')+'</section><div class="next">'+(factory?'<a href="/capabilities">Manufacturing services</a><a href="#/work">Client work</a>':'<a href="#/work">All work</a><a class="ink-link" href="/case-studies/'+key+'">Read case study</a><a href="#/work/'+next+'">Next project &nbsp;·&nbsp; '+projects[next].title+'</a>')+'</div>';
 }
 function about(){
  return '<section class="split"><div class="paper"><h1>'+hand('About us')+'</h1><p>We’re Moist Corp. We make clothes in three factories in Noida, India. We call them Q5, K320 and E121.</p><p>We help brands choose fabrics, develop samples and produce garments. We handle cutting, stitching, printing, embroidery and the final checks before packing.</p><a class="ink-link" href="#/contact">'+hand('Get in touch',1.55)+'</a></div><a class="portrait" href="#/factory" aria-label="See our factories"><img src="'+src('f6')+'" alt="'+photoNames.f6+'"><span class="mask"></span></a></section>';
@@ -280,7 +289,9 @@ function render(){
  const key=page==='factory'?'factory':page==='work'&&clientOrder.includes(id)?id:'';
  const title=projects[key]?.title||nav[page];
  viewer.close();
- document.title=title?title+' — Moist Corp':'Moist Corp — Apparel manufacturing in India';
+ document.title=title?title+' — Moist Corp':homeTitle;
+ const sourcing=$('#sourcing');
+ if(sourcing)sourcing.hidden=Boolean(title);
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#/'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const main=$('main');
  main.innerHTML=key?gallery(key):page==='work'?work():page==='about'?about():page==='contact'?contact():home();

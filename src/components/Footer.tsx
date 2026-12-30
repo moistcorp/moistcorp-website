@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const groups = [
   { title: "Company", links: [["About us", "/about"], ["Our facilities", "/infrastructure"], ["Work", "/case-studies"], ["Journal", "/blog"]] },
-  { title: "Explore", links: [["Manufacturing services", "/capabilities"], ["Collections", "/products"], ["Shop", "/shop"]] },
+  { title: "Explore", links: [["Clothing supplier in India", "/manufacturing/clothing-manufacturer-india"], ["Manufacturing services", "/capabilities"], ["Collections", "/products"], ["Shop", "/shop"]] },
   { title: "Contact", links: [["Request an appointment", "/contact"], ["info@moistcorp.com", "mailto:info@moistcorp.com"], ["WhatsApp", "https://wa.me/919971510083"], ["Instagram", "https://instagram.com/moist.corp"], ["LinkedIn", "https://linkedin.com/company/moist-corp"]] },
 ];
 

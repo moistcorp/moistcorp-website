@@ -1,10 +1,10 @@
 export const services = [
   {
-    slug: "clothing-manufacturer-india", title: "Clothing manufacturing in India",
-    description: "Source fabrics, develop a fit and manufacture garments in India through Moist Corp’s Delhi NCR factories and Tirupur partners.",
+    slug: "clothing-manufacturer-india", title: "Clothing manufacturer and supplier in India",
+    description: "Moist Corp supplies custom T-shirts, hoodies and trousers for clothing brands. Our team in Noida handles fabric sourcing, samples, bulk production and packing.",
     product: "t-shirts", guide: "how-to-choose-clothing-manufacturer-india",
     heading: "Where will my collection be made?",
-    process: "We operate our own factories in Delhi NCR and work with partner factories in Tirupur. Share the construction, volume and destination first. If you need a specific production location or audit, ask us to confirm the site and documentation before you approve sampling.",
+    process: "We operate three factories in Noida, Uttar Pradesh, and work with partner factories in Tirupur, Tamil Nadu. Share the construction, volume and destination first. If you need a specific production location or audit, ask us to confirm the site and documentation before you approve sampling.",
     brief: "For international orders, include the delivery city, country and the date stock must arrive. Ask for packing and freight to be shown separately so you can compare the total cost of receiving your garments.",
     example: "For a two-style launch, send an individual size breakdown and artwork file for each style. Flag anything that has to match across both pieces, such as the shade of a rib trim or the placement of a woven label.",
   },

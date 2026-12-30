@@ -19,7 +19,7 @@ const capabilities = [
 
 export default function CapabilitiesPage() {
   return <main id="main-content">
-  <h1 className="visually-hidden">Custom development</h1>
+  <h1 className="visually-hidden">Clothing manufacturing services in India</h1>
     <section className="section capability-overview"><div className="container"><SectionHeader title={"From sample to delivery"} copy="We source materials, refine the fit and check finished garments against your approved sample." /><dl className="capability-details">{capabilities.map(([title, copy]) => <div key={title}><dt>{title}</dt><dd>{copy}</dd></div>)}</dl><ServiceLinks /></div></section>
     <ProjectCTA />
   </main>;

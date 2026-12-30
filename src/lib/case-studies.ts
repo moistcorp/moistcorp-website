@@ -8,8 +8,8 @@ export type CaseStudyImage = {
 };
 
 export type CaseStudy = {
-  slug: "alienkind" | "grantiro";
-  projectId: "MC-CS-001" | "MC-CS-002";
+  slug: "alienkind" | "grantiro" | "octoloom" | "farborn";
+  projectId: "MC-CS-001" | "MC-CS-002" | "MC-CS-003" | "MC-CS-004";
   client: string;
   cardTitle: string;
   title: string;
@@ -32,10 +32,9 @@ export const caseStudies: ReadonlyArray<CaseStudy> = [
     slug: "alienkind",
     projectId: "MC-CS-001",
     client: "Alienkind",
-    cardTitle: "Merchandise Development",
+    cardTitle: "2,000+ screen-printed T-shirts",
     title: "Screen printing on 260 GSM French terry",
-    intro:
-      "Alienkind is a Bangalore-based fast-food brand that approached Moist Corp to develop a merchandise collection. We translated its graphic direction into heavyweight, production-ready T-shirts made from 260 GSM cotton French terry, then managed printing and finishing through launch.",
+    intro: "For its first streetwear collection, Bengaluru-based Alienkind chose six designs in four colours. We shipped more than 2,000 T-shirts within 14 days of pre-production sample approval.",
     metadata: [
       ["PROJECT", "MC-CS-001"],
       ["CLIENT", "ALIENKIND"],
@@ -47,23 +46,33 @@ export const caseStudies: ReadonlyArray<CaseStudy> = [
     sections: [
       {
         index: "01",
-        title: "The brief",
-        copy: "Alienkind wanted to create merchandise that could extend the brand beyond its physical food business.",
+        title: "Three months of sampling",
+        copy: "We worked through roughly seven to ten samples over nearly three months. Alienkind and our team revised the graphics, stitching, fit and sizing before settling on 260 GSM French terry made from 100% cotton.",
       },
       {
         index: "02",
-        title: "Fabric & development",
-        copy: "We developed the T-shirts in 260 GSM cotton French terry, balancing a substantial hand feel with the comfort and drape needed for an everyday merchandise piece.",
+        title: "Changing mills",
+        copy: "The mill shut down after Alienkind approved the lab dips and we placed the order. We lost about a week. We already had two alternatives, so we moved the order to a second mill and secured a priority dyeing slot.",
       },
       {
         index: "03",
-        title: "Print & finishing",
-        copy: "Alienkind's detailed artwork was screen printed across the garments. A softener and silicone wash completed the finishing process, giving the fabric a smoother, softer hand feel.",
+        title: "Getting Jet Black right",
+        copy: "The first black came out too light. We paid to have it dyed again. All four colours arrived within 20 days, including Jet Black, Stalactite, Red and Blue. We usually allow about five weeks for fabric.",
       },
       {
         index: "04",
-        title: "Outcome",
-        copy: "The finished collection carried Alienkind's visual world into a heavyweight apparel product with sharp print detail and a smooth, comfortable finish, ready for the brand's merchandise launch.",
+        title: "The shoot moved by a day",
+        copy: "We made the pre-production samples in 72 hours and sent them to Bengaluru. A courier delay put them in the team’s hands on the scheduled shoot day. The models wore those samples the next day.",
+      },
+      {
+        index: "05",
+        title: "Production and packing",
+        copy: "After approval we started production while the team finalised the neck labels. We sourced them in 48 hours. We screen printed the graphics and finished the garments with a softener and silicone wash.",
+      },
+      {
+        index: "06",
+        title: "From approval to dispatch",
+        copy: "The first pieces shipped within seven days of approval and the last by day 14. We replaced pieces that failed quality checks and helped with SKU barcode labelling. Alienkind accepted the full shipment. For a comparable production run we typically plan for about 25 days, depending on capacity.",
       },
     ],
     images: [
@@ -99,21 +108,33 @@ export const caseStudies: ReadonlyArray<CaseStudy> = [
         src: "/images/case-studies/alienkind/Back_Closeup_c84ab976-6d4b-46ee-ae2a-06399128cefd.jpg.webp",
         alt: "Close-up of the layered blue, white, grey, and black screen print on Alienkind merchandise.",
       },
+      {
+        key: "ak-red",
+        label: "Neck label and print",
+        src: "/studio/photos/ak-red.webp",
+        alt: "Finished red Alienkind T-shirt with a woven neck label and white chest print",
+        fit: "contain",
+      },
+      {
+        key: "ak-white",
+        label: "Colour variation",
+        src: "/studio/photos/ak-white.webp",
+        alt: "Green and blue artwork screen printed on white French terry",
+        fit: "contain",
+      },
     ],
     seo: {
-      title: "Alienkind Merchandise Development — Moist Corp Case Study",
-      description:
-        "How Moist Corp developed Alienkind merchandise in 260 GSM cotton French terry with screen printing and a softener and silicone wash.",
+      title: "Alienkind | 2,000+ Screen-Printed T-Shirts by Moist Corp",
+      description: "How Moist Corp changed mills, re-dyed Jet Black and shipped 2,000+ cotton French terry T-shirts within 14 days of sample approval for Alienkind.",
     },
   },
   {
     slug: "grantiro",
     projectId: "MC-CS-002",
     client: "Grantiro",
-    cardTitle: "100-Piece Production Run",
+    cardTitle: "100 pairs of daisy sweatpants",
     title: "A 100-piece production run",
-    intro:
-      "Grantiro is an Indian clothing brand that worked with Moist Corp to manufacture a production run of 100 pants. The project demonstrates Moist Corp's ability to execute focused production quantities through a structured manufacturing and quality-control process.",
+    intro: "Grantiro ordered 100 pairs of black sweatpants with white daisies running down the legs. That single style met our minimum order for custom production.",
     metadata: [
       ["PROJECT", "MC-CS-002"],
       ["CLIENT", "GRANTIRO"],
@@ -124,23 +145,23 @@ export const caseStudies: ReadonlyArray<CaseStudy> = [
     sections: [
       {
         index: "01",
-        title: "The requirement",
-        copy: "Grantiro required manufacturing execution for an order of 100 pants.",
+        title: "One style, 100 pairs",
+        copy: "The minimum applies to a style. For Grantiro, the whole run shared the same sweatpant pattern and artwork. For a similar order, tell us how many pairs you need in each size.",
       },
       {
         index: "02",
-        title: "Production",
-        copy: "Moist Corp coordinated the focused production run through its established manufacturing process, moving the order through production and quality control.",
+        title: "Room for the artwork",
+        copy: "The daisies sit below the side pocket. The flowers are wide, but the stems that connect them are fine. On a smaller leg panel the distance between the design and the seam matters as much as the flower size.",
       },
       {
         index: "03",
-        title: "Execution",
-        copy: "The work centered on the controlled execution and completion of the 100-piece pant order.",
+        title: "Waistband construction",
+        copy: "The gathered waistband has parallel rows of stitching. A matching black drawcord runs through two metal eyelets, with metal tips on the ends.",
       },
       {
         index: "04",
-        title: "Outcome",
-        copy: "A completed production run of 100 pants was delivered for Grantiro.",
+        title: "Checking the length",
+        copy: "The production photo shows the measuring tape laid along the leg. Starting at the top of the waistband includes the waistband depth in the finished length. We completed the order and delivered all 100 pairs.",
       },
     ],
     images: [
@@ -157,11 +178,154 @@ export const caseStudies: ReadonlyArray<CaseStudy> = [
         src: "/images/case-studies/grantiro/Change_sunflowers_to_daisies_2K_202607091541.jpg.webp",
         alt: "Side view showing the embroidered daisy artwork on Grantiro pants manufactured by Moist Corp.",
       },
+      {
+        key: "gt-tape",
+        label: "Length check",
+        src: "/studio/photos/gt-tape.webp",
+        alt: "Measuring the finished length of Grantiro sweatpants alongside the daisies",
+        fit: "contain",
+      },
+      {
+        key: "gt-cord",
+        label: "Waistband detail",
+        src: "/studio/photos/gt-cord.webp",
+        alt: "Matching drawcord with metal tips on black sweatpants",
+        fit: "cover",
+      },
+      {
+        key: "gt-waist",
+        label: "Stitching",
+        src: "/studio/photos/gt-waist.webp",
+        alt: "Rows of stitching securing the gathered elastic waistband",
+        fit: "contain",
+      },
     ],
     seo: {
-      title: "Grantiro 100-Piece Production Run — Moist Corp Case Study",
-      description:
-        "A Moist Corp apparel manufacturing project producing a 100-piece pant run for Indian clothing brand Grantiro.",
+      title: "Grantiro | 100 Pairs of Custom Sweatpants by Moist Corp",
+      description: "See a 100-pair sweatpant order made in India for Grantiro, with daisy artwork, a gathered waistband and a finished length check.",
+    },
+  },
+  {
+    slug: "octoloom",
+    projectId: "MC-CS-003",
+    client: "Octoloom",
+    cardTitle: "Contour Flow Pants",
+    title: "Garment-dyed cotton twill trousers",
+    intro: "Each raised curve on Octoloom’s Contour Flow Pants is a separate piece of fabric. A finished pair weighs approximately 1.2 kg.",
+    metadata: [
+      ["PROJECT", "MC-CS-003"],
+      ["CLIENT", "OCTOLOOM"],
+      ["TYPE", "HEAVYWEIGHT COTTON TWILL"],
+      ["STATUS", "COMPLETED"],
+    ],
+    sections: [
+      {
+        index: "01",
+        title: "Drawing the pattern",
+        copy: "The hardest part was drafting the curves. Start just below the pocket and follow one line down the front. It runs alongside its neighbours, crosses another set of lines near the knee and loops back above the hem.",
+      },
+      {
+        index: "02",
+        title: "Cutting each strip",
+        copy: "We cut each line separately from heavyweight cotton twill. Each strip needed its own shape so that it could follow its path when stitched onto the trousers. The close-up shows the raised edges where the strips sit on top of the base fabric.",
+      },
+      {
+        index: "03",
+        title: "Dyeing after assembly",
+        copy: "Once every strip was stitched in place, we sent the trousers for garment dyeing. You can see the pattern continue on the back, from the patch pockets down to the hems.",
+      },
+    ],
+    images: [
+      {
+        key: "oc-detail",
+        label: "Applied twill strips",
+        src: "/studio/photos/oc-detail.webp",
+        alt: "Raised cotton twill strips curving below the front pocket",
+        fit: "cover",
+      },
+      {
+        key: "oc-front",
+        label: "Front view",
+        src: "/studio/photos/oc-front.webp",
+        alt: "Contour Flow Pants showing intersecting bands of twill on both legs",
+        fit: "contain",
+      },
+      {
+        key: "oc-back",
+        label: "Back view",
+        src: "/studio/photos/oc-back.webp",
+        alt: "Curves extending below the patch pockets to the hems",
+        fit: "contain",
+      },
+    ],
+    seo: {
+      title: "Octoloom Contour Flow Pants | Cotton Twill by Moist Corp",
+      description: "How Moist Corp patterned each curve, stitched separate strips of heavyweight cotton twill onto the trousers and garment dyed the finished pair.",
+    },
+  },
+  {
+    slug: "farborn",
+    projectId: "MC-CS-004",
+    client: "Farborn",
+    cardTitle: "Sleeveless training tops",
+    title: "Print placement on sleeveless training tops",
+    intro: "We made sleeveless tops for Farborn with small chest lettering and larger graphics across the back. The front and back panels show how the same brand reads at two different scales.",
+    metadata: [
+      ["PROJECT", "MC-CS-004"],
+      ["CLIENT", "FARBORN"],
+      ["TYPE", "TRAINING TOPS"],
+      ["STATUS", "COMPLETED"],
+    ],
+    sections: [
+      {
+        index: "01",
+        title: "The chest print",
+        copy: "The small white lettering sits high on the chest. The finished neckline gives a reference for where the top line sits and how much empty space surrounds it.",
+      },
+      {
+        index: "02",
+        title: "The back panel",
+        copy: "One back design pairs the Farborn wordmark with several lines of smaller type. Another puts a figure between two parts of the brand name. The widest parts of the design sit close to the arm openings.",
+      },
+      {
+        index: "03",
+        title: "From panel to garment",
+        copy: "Compare the cut front panel with the finished ribbed neckline. For a similar sleeveless top, mark the print width and the distance from the finished collar on your artwork. Check the clearance at both armholes on the smallest size.",
+      },
+    ],
+    images: [
+      {
+        key: "fb-back",
+        label: "Back graphic",
+        src: "/studio/photos/fb-back.webp",
+        alt: "White and grey Farborn training graphic across the back of a black sleeveless top",
+        fit: "contain",
+      },
+      {
+        key: "fb-chest",
+        label: "Finished neckline",
+        src: "/studio/photos/fb-chest.webp",
+        alt: "Small white Farborn chest print below a ribbed collar",
+        fit: "contain",
+      },
+      {
+        key: "fb-front",
+        label: "Cut front panel",
+        src: "/studio/photos/fb-front.webp",
+        alt: "Farborn print placement on a charcoal front panel",
+        fit: "contain",
+      },
+      {
+        key: "fb-print",
+        label: "Back lettering",
+        src: "/studio/photos/fb-print.webp",
+        alt: "White Farborn lettering printed on a dark back panel",
+        fit: "contain",
+      },
+    ],
+    seo: {
+      title: "Farborn | Custom Sleeveless Training Tops by Moist Corp",
+      description: "See the chest lettering, back graphics and ribbed neck finish on sleeveless training tops made by Moist Corp in India for Farborn.",
     },
   },
 ] as const;

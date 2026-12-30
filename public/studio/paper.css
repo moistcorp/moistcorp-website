@@ -229,3 +229,9 @@ dialog button{padding:.75rem .25rem}
 @media(max-width:740px){
  .contactPass{left:14%;width:83%}
 }
+
+#sourcing{width:min(82%,61ch);margin:clamp(4rem,8vw,8rem) auto 0;line-height:1.65;text-align:center;text-wrap:pretty}
+#sourcing a{text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:.22em}
+#sourcing div{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:1.5rem;font-size:.9rem}
+#sourcing div a{padding:.35rem 0;text-decoration-color:var(--red)}
+.next{flex-wrap:wrap}

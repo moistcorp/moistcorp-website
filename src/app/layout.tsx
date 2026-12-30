@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Moist Corp develops and manufactures clothing in India through its own factories in Delhi NCR and partner factories in Tirupur. Orders start at 100 units per style.",
+    "Moist Corp manufactures custom clothing for brands in Noida, India. Orders start at 100 pieces per style, from printed T-shirts to hoodies and trousers.",
   keywords: [
     "clothing manufacturer",
     "apparel manufacturer",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Moist Corp | Clothing Manufacturer",
     description:
-      "Moist Corp develops and manufactures clothing in India through its own factories in Delhi NCR and partner factories in Tirupur. Orders start at 100 units per style.",
+      "Moist Corp manufactures custom clothing for brands in Noida, India. Orders start at 100 pieces per style, from printed T-shirts to hoodies and trousers.",
     siteName: "Moist Corp",
     locale: "en_IN",
     type: "website",
@@ -60,8 +60,9 @@ const organizationJsonLd = {
   url: "https://moistcorp.com",
   logo: "https://moistcorp.com/moist-wordmark.png",
   description:
-    "Moist Corp develops and manufactures clothing in India through its own factories in Delhi NCR and partner factories in Tirupur. Orders start at 100 units per style.",
+    "Moist Corp manufactures custom clothing for brands in Noida, India. Orders start at 100 pieces per style, from printed T-shirts to hoodies and trousers.",
   email: "info@moistcorp.com",
+  address: {"@type": "PostalAddress", "addressLocality": "Noida", "addressRegion": "Uttar Pradesh", "addressCountry": "IN"},
   areaServed: "Worldwide",
   contactPoint: { "@type": "ContactPoint", contactType: "sales", email: "info@moistcorp.com", url: "https://moistcorp.com/contact" },
   sameAs: [

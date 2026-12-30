@@ -63,6 +63,12 @@ export default async function CaseStudyPage({ params }: Props) {
       {slug === "alienkind" ? <>
         <div><h2>How to brief a similar print</h2><p>Send the finished print width, the distance below the back collar and a reference for the washed fabric. Ask to see a trial on the same knit and colour as the production tee.</p></div>
         <ProjectLinks service="brand-merchandise" guide="t-shirt-gsm-fabric-weight-guide" />
+      </> : slug === "octoloom" ? <>
+        <div><h2>Planning a custom pattern?</h2><p>Send front and back sketches. Mark where strips cross and include a close-up reference for the raised edges and final colour.</p></div>
+        <ProjectLinks service="streetwear" guide="clothing-tech-pack-template" />
+      </> : slug === "farborn" ? <>
+        <div><h2>Developing a training top?</h2><p>Share the shoulder width, armhole depth and artwork dimensions. Include a reference garment if you already have a preferred fit.</p></div>
+        <ProjectLinks service="activewear" guide="garment-sample-fit-review" />
       </> : <>
         <div><h2>Planning a similar order?</h2><p>For a 100-pair run, send a size split that totals 100. Include the inseam, rise and waistband measurements for the base size and review artwork placement on the smallest leg panel.</p></div>
         <ProjectLinks service="low-moq-clothing" guide="clothing-moq-100-piece-production-run" />
