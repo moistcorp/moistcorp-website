@@ -122,6 +122,20 @@ export const caseStudies: ReadonlyArray<CaseStudy> = [
         alt: "Green and blue artwork screen printed on white French terry",
         fit: "contain",
       },
+      {
+        key: "ak-store",
+        label: "Inside the Alienkind store",
+        src: "/studio/photos/ak-store.webp",
+        alt: "Red ceiling and illuminated spacecraft artwork inside the Alienkind store",
+        fit: "contain",
+      },
+      {
+        key: "ak-display",
+        label: "Our T-shirts on the rack at Alienkind",
+        src: "/studio/photos/ak-display.webp",
+        alt: "Black and cobalt blue graphic T-shirts made by Moist Corp on display at Alienkind",
+        fit: "contain",
+      },
     ],
     seo: {
       title: "Alienkind | 2,000+ Screen-Printed T-Shirts by Moist Corp",

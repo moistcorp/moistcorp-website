@@ -13,6 +13,8 @@ const photoNames={
  'ak-red':'Folded red T-shirt with a white chest print and black neck label',
  'ak-mint':'Packed black Alienkind T-shirt with mint graphics',
  'ak-yellow':'Black Alienkind T-shirt with yellow print in clear packaging',
+ 'ak-store':'Red ceiling and illuminated spacecraft artwork inside the Alienkind store',
+ 'ak-display':'Black and cobalt blue graphic T-shirts made by Moist Corp on display at Alienkind',
  'gt-cord':'Black drawcord and metal eyelets on Grantiro daisy sweatpants',
  'gt-tape':'Checking the length of a daisy sweatpant leg with a green tape measure',
  'gt-waist':'Rows of stitching on the gathered waistband',
@@ -54,7 +56,8 @@ const projects={
   title:'Alienkind',sub:'Screen-printed T-shirts',detail:'6 designs · 4&nbsp;colours · 260&nbsp;GSM French terry · 100%&nbsp;cotton',
   cover:['a0','ak-white'],
   photos:['p1545','ak-white','ak-swatches','p0932','p1313','p1510','f2','p1458',
-          'p1433','pring','a1','a4','a2','p0886','a3','a0','ak-red','ak-mint','ak-yellow']
+          'p1433','pring','a1','a4','a2','p0886','a3','a0','ak-red','ak-mint','ak-yellow',
+          'ak-store','ak-display']
  },
  grantiro:{
   title:'Grantiro',sub:'Daisy sweatpants',detail:'100-piece production run',
